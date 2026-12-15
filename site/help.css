@@ -109,3 +109,10 @@ body.h4t-help #siteWrapper{display:none!important}
 @media(max-width:600px){#hc td:first-child{white-space:normal}#hc .pn a{max-width:100%;flex:1 1 100%}#hc .pn a.n{text-align:left}}
 #hc footer{border-top:1px solid var(--line);background:#0E0E0E;color:var(--mute);font-size:13.5px}
 #hc footer div{max-width:1240px;margin:0 auto;padding:22px max(3vw,16px)}
+
+/* Squarespace theme overrides */
+#hc h1,#hc h2,#hc h3,#hc h4{color:#F2F4F8!important;font-family:"Space Grotesk",system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important}
+#hc nav.side h4{color:#9aa2ad!important;font-family:Inter,system-ui,sans-serif!important}
+#hc p,#hc li,#hc td,#hc th,#hc a,#hc span,#hc input{font-family:Inter,system-ui,sans-serif;letter-spacing:normal}
+#hc .brand,#hc .brand span{font-family:"Space Grotesk",system-ui,sans-serif!important}
+#hc p{margin-top:0}

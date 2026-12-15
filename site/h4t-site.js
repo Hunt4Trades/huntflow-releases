@@ -135,7 +135,7 @@ function page(html,title){
   if(document.getElementById('h4tpage'))return;
   addStyle();document.body.classList.add('h4t-page');
   var d=document.createElement('div');d.id='h4tpage';
-  d.innerHTML='<header class="top"><a class="home" href="/">'+MARK+'HUNT<span style="color:#3D7BFF">4</span>TRADES</a><nav><a href="/#pricing">Pricing</a><a href="/help">Help</a><a href="'+L.PORTAL+'">Manage billing</a></nav></header>'+html;
+  d.innerHTML='<header class="top"><a class="home" href="/">'+MARK+'<span>HUNT<span style="color:#3D7BFF">4</span>TRADES</span></a><nav>'+(HOME_PRICING?'<a href="/#pricing">Pricing</a>':'')+'<a href="/help">Help</a><a href="'+L.PORTAL+'">Manage billing</a></nav></header>'+html;
   document.body.insertBefore(d,document.body.firstChild);
   if(title)document.title=title;
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}

@@ -234,7 +234,8 @@ function members(){
        '<label>Free for<select id="aed" style="'+inp+'"><option value="0">No end date</option><option value="30">30 days</option><option value="90">90 days</option><option value="365">1 year</option></select></label>'+
        '<label>Edition<select id="aee" style="'+inp+'"><option value="pax">Pax room</option><option value="standard">Standard</option></select></label>'+
        '<button id="aeb" style="'+btn+'">Add them</button><pre id="aeo" style="white-space:pre-wrap;color:#9aa2ad"></pre>'+
-       '<h3>Members</h3><div id="aml" style="overflow-x:auto"><button id="amb" style="'+btn2+'">Load members</button></div></div>':'')+
+       '<h3>Members</h3><div id="aml" style="overflow-x:auto"><button id="amb" style="'+btn2+'">Load members</button></div>'+
+       '<h3>Updates list</h3><p style="color:#9aa2ad;font-size:14px">People who signed up for updates on the home page.</p><div id="asl"><button id="asb" style="'+btn2+'">Load list</button></div></div>':'')+
      '<p><button id="mout" style="'+btn2+'">Log out</button></p>'+
      (m.offer?'<div id="offer" style="position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="'+box+';max-width:520px;margin:0"><h2 style="margin-top:0">Welcome to the member area</h2>'+
        '<p>Thanks for being one of the first HuntFlow users. Your access stays free'+(exp?' until '+exp:'')+', and nothing changes in NinjaTrader.</p>'+
@@ -251,6 +252,7 @@ function members(){
     var $=function(i){return document.getElementById(i)};
     $('aib').onclick=function(){call('/admin/invite',{label:$('ail').value,days:$('aid').value,edition:$('aie').value,uses:$('aiu').value}).then(function(j){$('aio').textContent=j.ok?j.code:(j.error||'Couldn\u2019t make it')})};
     $('aeb').onclick=function(){call('/admin/early',{list:$('ael').value,days:$('aed').value,edition:$('aee').value}).then(function(j){$('aeo').textContent=j.ok?j.result.join('\n'):(j.error||'Couldn\u2019t add')})};
+    $('asb').onclick=function(){call('/admin/subscribers').then(function(j){if(!j.ok)return;$('asl').innerHTML='<p>'+j.subscribers.length+' signed up</p><textarea readonly rows="6" style="'+inp+';font-size:13px">'+j.subscribers.map(function(r){return r.email}).join('\n').replace(/</g,'&lt;')+'</textarea>'})};
     $('amb').onclick=function(){call('/admin/members').then(function(j){if(!j.ok)return;
       var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
       $('aml').innerHTML='<table style="width:100%;font-size:13px;border-collapse:collapse"><tr style="color:#9aa2ad;text-align:left"><th>Email</th><th>Name</th><th>Type</th><th>Status</th><th>Ends</th><th></th></tr>'+
@@ -264,8 +266,32 @@ function members(){
   load();
 }
 
+/* ---------- home, always: Member area link + "Get updates" signup (idempotent: start() runs again a few times) ---------- */
+function homeAlways(){
+  var nav=document.querySelector('.bar nav');
+  if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Member area';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
+  var ft=document.querySelector('.foot');
+  if(ft&&!ft.querySelector('a[href="/members"]')){var f=document.createElement('a');f.href='/members';f.textContent='Member area';var hl=ft.querySelector('a[href="/help"]');(hl&&hl.parentNode===ft?ft:ft).insertBefore(f,hl?hl.nextSibling:null)}
+  if(!L.API||document.getElementById('h4t-upd'))return;
+  var anchor=document.querySelector('.foot');if(!anchor)return;
+  var s=document.createElement('section');s.id='h4t-upd';
+  s.style.cssText='background:#111318;border-top:1px solid #23262d;border-bottom:1px solid #23262d;padding:44px 20px;text-align:center;font-family:Inter,system-ui,sans-serif;color:#F2F4F8';
+  s.innerHTML='<h2 style="font:700 28px \'Space Grotesk\',Inter,sans-serif;margin:0 0 8px;color:#F2F4F8">Not ready yet? Get HuntFlow updates</h2>'+
+    '<p style="color:#9aa2ad;margin:0 auto 18px;max-width:560px">New features, videos and launch news. A few emails a month at most, and you can unsubscribe any time.</p>'+
+    '<form id="h4t-updf" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto">'+
+    '<input id="h4t-upde" type="email" required autocomplete="email" placeholder="you@example.com" style="flex:1;min-width:220px;padding:12px 14px;border-radius:8px;border:1px solid #2a2f38;background:#0b0d10;color:#F2F4F8;font-size:16px">'+
+    '<input name="website" id="h4t-updw" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">'+
+    '<button style="padding:12px 20px;border-radius:8px;border:0;background:#3D7BFF;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer">Keep me posted</button></form>'+
+    '<p id="h4t-updm" style="color:#9aa2ad;margin:12px 0 0;min-height:20px"></p>';
+  anchor.parentNode.insertBefore(s,anchor);
+  document.getElementById('h4t-updf').onsubmit=function(ev){ev.preventDefault();var e=document.getElementById('h4t-upde').value.trim(),m=document.getElementById('h4t-updm');
+    m.textContent='Saving\u2026';fetch(L.API+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,website:document.getElementById('h4t-updw').value,source:'home'})})
+    .then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?'You\u2019re on the list. Thanks!':(j.error||'Couldn\u2019t save that. Try again.')}).catch(function(){m.textContent='Couldn\u2019t save that. Try again.'})};
+}
+
 function start(){
   var p=location.pathname.replace(/\/+$/,'')||'/';
+  if(p==='/')homeAlways();
   if(p==='/'&&HOME_PRICING)home();
   else if(p==='/terms')terms();
   else if(p==='/paxgroup')pax();

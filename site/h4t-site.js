@@ -156,8 +156,10 @@ function pax(){
 /* ---------- member area ---------- */
 function members(){
   var API=L.API;
+  // (12/16) start() runs again every 250 ms for a few seconds; only build the member area once (re-running reloaded it and wiped what was typed)
+  var old=document.getElementById('memv');if(old&&old.getAttribute('data-on'))return;
   page('<main class="h4p doc" id="mem"><h1>Member area</h1><p class="updated">Your HuntFlow code, download and billing.</p><div id="memv"></div></main>','Member area | HuntFlow by Hunt4Trades');
-  var v=document.getElementById('memv'),TK='h4t_member';
+  var v=document.getElementById('memv'),TK='h4t_member';v.setAttribute('data-on','1');
   // "Remember me" keeps the login in this browser for 30 days; without it the login ends when the browser closes
   function tok(){try{return localStorage.getItem(TK)||sessionStorage.getItem(TK)||''}catch(e){return ''}}
   function setTok(t,rem){try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);if(t)(rem===false?sessionStorage:localStorage).setItem(TK,t)}catch(e){}}
@@ -299,7 +301,9 @@ function members(){
 /* ---------- home, always: Member area link + "Get updates" signup (idempotent: start() runs again a few times) ---------- */
 function homeAlways(){
   var nav=document.querySelector('.bar nav');
-  if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Log in';a.title='Member area: your code, download and billing';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
+  // (12/16) keep the top menu on one line with "Member area": tablets drop Video / NinjaTrader, phones also About / HuntFlow (all still on the page)
+  if(nav&&!document.getElementById('h4t-navfit')){var nf=document.createElement('style');nf.id='h4t-navfit';nf.textContent='@media(max-width:800px){.bar nav a[href="#ninjatrader"],.bar nav a[href="#video"]{display:none!important}}@media(max-width:480px){.bar nav a[href="#about"],.bar nav a[href="#huntflow"]{display:none!important}}';document.head.appendChild(nf)}
+  if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Member area';a.title='Your code, download and billing';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
   var ft=document.querySelector('.foot');
   if(ft&&!ft.querySelector('a[href="/members"]')){var f=document.createElement('a');f.href='/members';f.textContent='Member area';var hl=ft.querySelector('a[href="/help"]');(hl&&hl.parentNode===ft?ft:ft).insertBefore(f,hl?hl.nextSibling:null)}
   if(ft&&!ft.querySelector('a[href="/partners"]')){var pa=document.createElement('a');pa.href='/partners';pa.textContent='Partners';ft.appendChild(pa)}

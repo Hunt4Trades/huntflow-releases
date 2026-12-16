@@ -298,7 +298,7 @@ function members(){
     var gx=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
     $('agp').onclick=function(){$('ago').textContent='Loading\u2026';call('/admin/email',{group:$('agg').value,action:'preview'}).then(function(j){if(!j.ok){$('ago').textContent=j.error||'Couldn\u2019t load';return}
       var left=j.recipients.filter(function(r){return !r.sent}).length;
-      $('ago').innerHTML='<p><b>'+gx(j.label)+'</b>: '+j.recipients.length+' in this group, '+left+' not emailed yet.</p>'+
+      $('ago').innerHTML='<p><b>'+gx(j.label)+'</b>: '+j.recipients.length+' in this group, '+left+' not emailed yet.'+(j.scheduled?(j.scheduled.done?' Scheduled send ran '+gx(j.scheduled.done)+' UTC.':' <b>Scheduled to send '+new Date(j.scheduled.at*1000).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'.</b>'):'')+'</p>'+
         '<pre style="white-space:pre-wrap;color:#9aa2ad;font-size:13px">'+(j.recipients.map(function(r){return gx(r.display||'')+' <'+gx(r.email)+'>'+(r.sent?'  (sent '+gx(r.sent.slice(0,16))+')':'')}).join('\n')||'Nobody yet. Add them under Add early users first.')+'</pre>'+
         '<p style="color:#9aa2ad;font-size:14px">Subject: '+gx(j.subject)+'</p><iframe id="agf" style="width:100%;height:760px;border:1px solid #2a2f38;border-radius:10px;background:#0E0E0E"></iframe>';
       $('agf').srcdoc=j.html;$('ags').setAttribute('data-n',left)})};

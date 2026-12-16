@@ -1,7 +1,7 @@
 /* Hunt4Trades site add-ons: pricing on the home page, /terms and /paxgroup pages.
    Loaded site-wide from Squarespace footer code injection. Built from h4t-site.src.js by build.py. */
 (function(){
-var L={"FM": "https://buy.stripe.com/fZu6oH51c4oyeAv6Kn3Ru00", "FY": "https://buy.stripe.com/8x23cvctEcV40JF6Kn3Ru01", "FL": "https://buy.stripe.com/cNibJ1gJUaMW63Zd8L3Ru02", "PM": "https://buy.stripe.com/cNi9AT0KWf3c63ZecP3Ru06", "PY": "https://buy.stripe.com/5kQeVdalw5sCcsn1q33Ru07", "PL": "https://buy.stripe.com/3cIaEXfFQ3kudwr0lZ3Ru08", "PORTAL": "https://billing.stripe.com/p/login/fZu6oH51c4oyeAv6Kn3Ru00", "API": "https://huntflow-members.hunter-1f0.workers.dev", "EL": "https://buy.stripe.com/eVq5kD1P06wG63Z8Sv3Ru09"};
+var L={"FM": "https://buy.stripe.com/fZu6oH51c4oyeAv6Kn3Ru00", "FY": "https://buy.stripe.com/8x23cvctEcV40JF6Kn3Ru01", "FL": "https://buy.stripe.com/cNibJ1gJUaMW63Zd8L3Ru02", "PM": "https://buy.stripe.com/cNi9AT0KWf3c63ZecP3Ru06", "PY": "https://buy.stripe.com/5kQeVdalw5sCcsn1q33Ru07", "PL": "https://buy.stripe.com/3cIaEXfFQ3kudwr0lZ3Ru08", "PORTAL": "https://billing.stripe.com/p/login/fZu6oH51c4oyeAv6Kn3Ru00", "API": "https://huntflow-members.hunter-1f0.workers.dev", "EL": "https://buy.stripe.com/eVq5kD1P06wG63Z8Sv3Ru09", "XM": "https://buy.stripe.com/4gMaEX9hs4oy4ZV9Wz3Ru0a", "XY": "https://buy.stripe.com/aFa8wP0KW08i2RN3yb3Ru0b", "XL": "https://buy.stripe.com/eVq14n2T4cV49gb3yb3Ru0c", "XE": "https://buy.stripe.com/bJe8wPctE3kucsn3yb3Ru0d"};
 var HOME_PRICING=false;
 // (12/16) contributors (already paid) never see prices: set when one logs in to the member area, on this browser
 function noPay(){try{return localStorage.getItem('h4t_nopay')==='1'}catch(e){return false}}   // turn on to show pricing on the home page (launch)
@@ -215,16 +215,21 @@ function members(){
   var ST={active:['Active','#3D7BFF'],paused:['Paused: payment didn\u2019t go through','#E04556'],ended:['Ended','#9aa2ad'],refunded:['Refunded','#9aa2ad']};
   var PL={monthly:'Monthly',yearly:'Yearly',lifetime:'Lifetime'};
   function dash(m){
-    try{m.source==='founder'?localStorage.setItem('h4t_nopay','1'):localStorage.removeItem('h4t_nopay')}catch(e){}
+    try{m.tier==='contributor_quiet'?localStorage.setItem('h4t_nopay','1'):localStorage.removeItem('h4t_nopay')}catch(e){}
     var st=ST[m.status]||[m.status,'#9aa2ad'];
     var free=m.source==='legacy'||m.source==='comp'||m.source==='admin'||m.source==='founder';
     var exp=m.expires?new Date(m.expires.replace(' ','T')+'Z').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
-    var planTxt=m.source==='founder'?'Founding contributor \u00b7 lifetime access':m.source==='legacy'?'Early user \u00b7 free access'+(exp?' until '+exp:''):m.source==='comp'?'Invite \u00b7 free access'+(exp?' until '+exp:''):m.source==='admin'?'Owner':(PL[m.plan]||m.plan);
+    var planTxt=m.source==='founder'?'Founding Member \u00b7 highest tier, no cost':m.source==='legacy'?'Early user \u00b7 free access'+(exp?' until '+exp:''):m.source==='comp'?'Invite \u00b7 free access'+(exp?' until '+exp:''):m.source==='admin'?'Owner':(PL[m.plan]||m.plan)+' plan';
     var pax=m.edition==='pax',pre='?prefilled_email='+encodeURIComponent(m.email);
     var plans=pax?[['Monthly','$33/mo',L.PM],['Yearly','$333/yr',L.PY],['Lifetime','$777 once',L.PL]]:[['Monthly','$44/mo',L.FM],['Yearly','$444/yr',L.FY],['Lifetime','$777 once',L.FL]];
-    // (Hunter 12/15) early users until Jan 31, 2027: $555 early-user lifetime, $777 supporter lifetime, or $33 monthly
-    var early=m.source==='legacy'&&L.EL&&Date.now()<Date.UTC(2027,1,1,6);
-    if(early)plans=[['Early-user lifetime','$555 once',L.EL],['Supporter lifetime','$777 once',L.PL],['Monthly','$33/mo',L.PM]];
+    // (Hunter 12/16) early users + Founding Members until Jan 31, 2027: $555 early-user lifetime, $777 supporter lifetime, $333 yearly or $33 monthly
+    // (Hunter 12/16) friends: Pax prices on the Standard edition, never the early-user $555 offer
+    var friend=m.tier==='friend';
+    var quiet=m.tier==='contributor_quiet';
+    // (Hunter 12/16 15:41) only the $555 lifetime ends Jan 31 (friends get their own Standard $555 link); $777 / $333 / $33 stay after that
+    var early=(m.source==='legacy'||m.source==='founder')&&L.EL&&Date.now()<Date.UTC(2027,1,1,6);
+    if(friend)plans=early?[['Early-user lifetime','$555 once',L.XE],['Supporter lifetime','$777 once',L.XL],['Yearly','$333/yr',L.XY],['Monthly','$33/mo',L.XM]]:[['Monthly','$33/mo',L.XM],['Yearly','$333/yr',L.XY],['Lifetime','$777 once',L.XL]];
+    else if(early)plans=[['Early-user lifetime','$555 once',L.EL],['Supporter lifetime','$777 once',L.PL],['Yearly','$333/yr',L.PY],['Monthly','$33/mo',L.PM]];
     var planBtns=plans.map(function(x){return '<a style="'+btn+'" href="'+x[2]+pre+'">'+x[0]+' \u00b7 '+x[1]+'</a>'}).join('');
     var note=m.status==='paused'?'<p>Update your card in <b>Manage billing</b> and your code turns back on automatically.</p>':
       (m.status!=='active'?'<p>Your plan isn\u2019t active, so your code is off. You can rejoin from <a href="/#pricing">pricing</a>.</p>':'');
@@ -236,8 +241,8 @@ function members(){
        '<button id="mcopy" style="'+btn2+'">Copy code</button><p style="color:#9aa2ad;font-size:14px">Personal to you: please don\u2019t share it.</p></div>':'')+
      (m.download?'<div style="'+box+'"><h2 style="margin-top:0">Download HuntFlow</h2><p>Don\u2019t unzip it. In NinjaTrader: Tools &gt; Import &gt; NinjaScript Add-On &gt; pick the zip, click Yes, restart, then enter your code. Updates install from inside HuntFlow after that.</p>'+
        '<a style="'+btn+'" href="'+m.download+'">Download HuntFlow</a><a style="'+btn2+'" href="'+m.setup_video+'" target="_blank" rel="noopener">Setup video</a><a style="'+btn2+'" href="'+m.help+'">Help center</a></div>':'')+
-     (m.paid||!free?'<div style="'+box+'"><h2 style="margin-top:0">Billing</h2><p>Change your card, see receipts, or cancel. To move to yearly or lifetime, email <a href="mailto:hunter@hunt4trades.com">hunter@hunt4trades.com</a> and we\u2019ll credit your current month.</p><button id="mbill" style="'+btn+'">Manage billing</button></div>':
-      (m.source!=='admin'&&m.source!=='founder'?'<div style="'+box+'"><h2 style="margin-top:0">Choose a plan</h2><p>Your access is free'+(exp?' until '+exp:'')+'. Whenever you\u2019re ready, pick a plan'+(early?' (the $555 early-user price runs until January 31)':pax?' at the Pax room price':' at the founders\u2019 price')+'. Use this same email at checkout so it lands on your account.</p>'+planBtns+'</div>':''))+
+     (m.paid||!free?'<div style="'+box+'"><h2 style="margin-top:0">Your plan</h2><p>'+planTxt+'</p><p style="color:#9aa2ad;font-size:14px">'+(m.plan==='lifetime'?'Lifetime access with every update included. Receipts are under Manage plan.':'Change your card, see receipts, or cancel under Manage plan. To move to yearly or lifetime, email <a href="mailto:hunter@hunt4trades.com">hunter@hunt4trades.com</a> and we\u2019ll credit your current month.')+'</p><button id="mbill" style="'+btn2+'">Manage plan</button></div>':
+      (m.source!=='admin'?'<div style="'+box+'"><h2 style="margin-top:0">Your plan</h2><p>'+planTxt+'</p>'+'<button id="mplan" style="'+btn2+'">Manage plan</button>'+'<div id="mplans" style="display:'+(quiet?'none':'block')+'"><p>'+(m.source==='founder'?'You\u2019re on the highest tier at no cost. If you ever want to contribute more to the project, pick a plan below.'+(early?' Lifetime is $999 for the public. <b>$555</b> is the early-user lifetime, available until <b>January 31</b>. <b>$777</b> is the supporter lifetime, and it stays available after that. Every update stays included either way.':'')+' Use this same email at checkout so it lands on your account.</p>':'Your access is free'+(exp?' until '+exp:'')+'. If you ever want to contribute more to the project, pick a plan'+(early?' (the $555 early-user lifetime is available until January 31)':friend?' at the friends\u2019 price':pax?' at the Pax room price':' at the founders\u2019 price')+'. Use this same email at checkout so it lands on your account.</p>')+planBtns+'</div></div>':''))+
      '<div style="'+box+'"><h2 style="margin-top:0">Contact info</h2><p style="color:#9aa2ad;font-size:14px">So we can reach you about updates and support. To change your email, contact support.</p>'+
        '<label>Name<input id="cd" style="'+inp+'" maxlength="30" value="'+(m.display||'').replace(/"/g,'&quot;')+'"></label>'+
        '<label>Phone (optional)<input id="cp" style="'+inp+'" maxlength="30" value="'+(m.phone||'').replace(/"/g,'&quot;')+'"></label>'+
@@ -259,7 +264,7 @@ function members(){
        '<textarea id="ael" rows="5" style="'+inp+';font-size:14px" placeholder="name@example.com, Courtney"></textarea>'+
        '<label>Free for<select id="aed" style="'+inp+'"><option value="0">No end date</option><option value="30">30 days</option><option value="90">90 days</option><option value="365">1 year</option></select></label>'+
        '<label>Edition<select id="aee" style="'+inp+'"><option value="pax">Pax room</option><option value="standard">Standard</option></select></label>'+
-       '<label>Type<select id="aek" style="'+inp+'"><option value="early">Early user (sees your plans once)</option><option value="contributor">Contributor (already paid, never sees prices or plans)</option></select></label>'+
+       '<label>Type<select id="aek" style="'+inp+'"><option value="early">Early user (sees your plans once)</option><option value="contributor">Founding Member (no cost, sees plans like early users)</option><option value="contributor_quiet">Founding Member, quiet (no pop-up; plans only behind Manage plan)</option><option value="friend">Friend (Standard edition, sees friends\u2019 prices $33 / $333 / $777)</option></select></label>'+
        '<button id="aeb" style="'+btn+'">Add them</button><pre id="aeo" style="white-space:pre-wrap;color:#9aa2ad"></pre>'+
        '<h3>Members</h3><div id="aml" style="overflow-x:auto"><button id="amb" style="'+btn2+'">Load members</button></div>'+
        '<h3>Partner requests</h3><div id="apl"><button id="apb" style="'+btn2+'">Load requests</button></div>'+
@@ -267,14 +272,15 @@ function members(){
      '<p><button id="mout" style="'+btn2+'">Log out</button></p>'+
      (m.offer?'<div id="offer" style="position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="'+box+';max-width:520px;margin:0"><h2 style="margin-top:0">Welcome to the member area</h2>'+
        '<p>Thanks for being one of the first HuntFlow users. Your access stays free'+(exp?' until '+exp:'')+', and nothing changes in NinjaTrader.</p>'+
-       (early?'<p>If HuntFlow has helped your trading and you\u2019d like to support it, I set aside a price just for early users, until <b>January 31</b>:</p>'+
-         '<p style="color:#9aa2ad;font-size:14px;margin-top:-6px">Lifetime is $999 for the public. <b>$555</b> is the early-user price. <b>$777</b> is the supporter price if you want to chip in a little more. Every update stays included either way.</p>':
-         '<p>If you\u2019d like to support HuntFlow, you get the '+(pax?'Pax room':'founders\u2019')+' price, locked in for as long as you keep your plan:</p>')+planBtns+
-       '<p><button id="ono" style="'+btn2+'">Not now</button></p><p style="color:#9aa2ad;font-size:13px">You can find these anytime under Choose a plan.</p></div></div>':'');
+       (early?'<p>If you ever want to contribute more to the project, I set aside an early-user lifetime price of <b>$555</b>, available until <b>January 31</b>:</p>'+
+         '<p style="color:#9aa2ad;font-size:14px;margin-top:-6px">Lifetime is $999 for the public. After January 31, <b>$777</b> is the supporter lifetime if you want to contribute. Yearly and monthly stay available too. Every update stays included either way.</p>':
+         '<p>If you ever want to contribute more to the project, you get the '+(friend?'friends\u2019':pax?'Pax room':'founders\u2019')+' price, locked in for as long as you keep your plan:</p>')+planBtns+
+       '<p><button id="ono" style="'+btn2+'">Not now</button></p><p style="color:#9aa2ad;font-size:13px">You can find these anytime under Your plan \u203a Manage plan.</p></div></div>':'');
+    var mp=document.getElementById('mplan');if(mp)mp.onclick=function(){var d=document.getElementById('mplans');if(d.style.display==='none'){d.style.display='block'}else{try{d.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}};
     var o=document.getElementById('ono');if(o)o.onclick=function(){call('/me/offer-seen',{});var d=document.getElementById('offer');if(d)d.remove()};
     if(m.admin)admin();
     var c=document.getElementById('mcopy');if(c)c.onclick=function(){try{navigator.clipboard.writeText(m.code);c.textContent='Copied'}catch(e){}};
-    var mb=document.getElementById('mbill');if(mb)mb.onclick=function(){var b=this;b.textContent='Opening\u2026';call('/me/billing',{}).then(function(j){if(j.url)location.href=j.url;else b.textContent='Manage billing'})};
+    var mb=document.getElementById('mbill');if(mb)mb.onclick=function(){var b=this;b.textContent='Opening\u2026';call('/me/billing',{}).then(function(j){if(j.url)location.href=j.url;else b.textContent='Manage plan'})};
     document.getElementById('csave').onclick=function(){call('/me/contact',{display:document.getElementById('cd').value,phone:document.getElementById('cp').value,discord:document.getElementById('cdi').value}).then(function(j){document.getElementById('cmsg').textContent=j.ok?'Saved':(j.error||'Couldn\u2019t save')})};
     document.getElementById('mout').onclick=function(){call('/logout',{}).then(function(){setTok('');loginView()})};
     document.getElementById('pwsave').onclick=function(){var a=document.getElementById('pw1').value,b=document.getElementById('pw2').value,o=document.getElementById('pwmsg');

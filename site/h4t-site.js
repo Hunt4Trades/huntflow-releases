@@ -269,7 +269,7 @@ function members(){
 /* ---------- home, always: Member area link + "Get updates" signup (idempotent: start() runs again a few times) ---------- */
 function homeAlways(){
   var nav=document.querySelector('.bar nav');
-  if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Member area';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
+  if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Log in';a.title='Member area: your code, download and billing';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
   var ft=document.querySelector('.foot');
   if(ft&&!ft.querySelector('a[href="/members"]')){var f=document.createElement('a');f.href='/members';f.textContent='Member area';var hl=ft.querySelector('a[href="/help"]');(hl&&hl.parentNode===ft?ft:ft).insertBefore(f,hl?hl.nextSibling:null)}
   if(!L.API||document.getElementById('h4t-upd'))return;

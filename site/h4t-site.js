@@ -188,7 +188,7 @@ function members(){
       call('/redeem',{invite:c,email:e,display:n}).then(function(j){if(j.ok){v.innerHTML='<div style="'+box+'"><h2 style="margin-top:0">You\u2019re in</h2><p>Your access code is on its way to <b>'+e.replace(/</g,'&lt;')+'</b>, with the download and setup steps. You can log in here with that email any time.</p><button id="rl" style="'+btn+'">Log in</button></div>';document.getElementById('rl').onclick=function(){loginView('',e)}}else redeemView(j.error,e,n,c)})};
   }
   function codeView(email,msg){
-    v.innerHTML='<div style="'+box+'"><h2 style="margin-top:0">Check your email</h2><p>If <b>'+email.replace(/</g,'&lt;')+'</b> has a HuntFlow purchase, a 6-digit code is on its way. It works for 10 minutes.</p>'+
+    v.innerHTML='<div style="'+box+'"><h2 style="margin-top:0">Check your email</h2><p>If <b>'+email.replace(/</g,'&lt;')+'</b> is a HuntFlow member, a 6-digit code is on its way. It works for 10 minutes.</p>'+
       '<label>Code<input id="mc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="'+inp+';letter-spacing:6px;font-size:22px"></label>'+
       '<button id="mv" style="'+btn+'">Log in</button><button id="mx" style="'+btn2+'">Use a different email</button>'+err(msg)+'</div>';
     var go=function(){call('/login/verify',{email:email,code:document.getElementById('mc').value}).then(function(j){if(j.ok){setTok(j.token);load()}else codeView(email,j.error)})};

@@ -1,7 +1,7 @@
 /* Hunt4Trades site add-ons: pricing on the home page, /terms and /paxgroup pages.
    Loaded site-wide from Squarespace footer code injection. Built from h4t-site.src.js by build.py. */
 (function(){
-var L={"FM": "https://buy.stripe.com/fZu6oH51c4oyeAv6Kn3Ru00", "FY": "https://buy.stripe.com/8x23cvctEcV40JF6Kn3Ru01", "FL": "https://buy.stripe.com/cNibJ1gJUaMW63Zd8L3Ru02", "PM": "https://buy.stripe.com/cNi9AT0KWf3c63ZecP3Ru06", "PY": "https://buy.stripe.com/5kQeVdalw5sCcsn1q33Ru07", "PL": "https://buy.stripe.com/3cIaEXfFQ3kudwr0lZ3Ru08", "PORTAL": "https://billing.stripe.com/p/login/fZu6oH51c4oyeAv6Kn3Ru00", "API": "https://huntflow-members.hunter-1f0.workers.dev"};
+var L={"FM": "https://buy.stripe.com/fZu6oH51c4oyeAv6Kn3Ru00", "FY": "https://buy.stripe.com/8x23cvctEcV40JF6Kn3Ru01", "FL": "https://buy.stripe.com/cNibJ1gJUaMW63Zd8L3Ru02", "PM": "https://buy.stripe.com/cNi9AT0KWf3c63ZecP3Ru06", "PY": "https://buy.stripe.com/5kQeVdalw5sCcsn1q33Ru07", "PL": "https://buy.stripe.com/3cIaEXfFQ3kudwr0lZ3Ru08", "PORTAL": "https://billing.stripe.com/p/login/fZu6oH51c4oyeAv6Kn3Ru00", "API": "https://huntflow-members.hunter-1f0.workers.dev", "EL": "https://buy.stripe.com/eVq5kD1P06wG63Z8Sv3Ru09"};
 var HOME_PRICING=false;   // turn on to show pricing on the home page (launch)
 var FONT='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">';
 var CSS=`
@@ -204,6 +204,9 @@ function members(){
     var planTxt=m.source==='legacy'?'Early user \u00b7 free access'+(exp?' until '+exp:''):m.source==='comp'?'Invite \u00b7 free access'+(exp?' until '+exp:''):m.source==='admin'?'Owner':(PL[m.plan]||m.plan);
     var pax=m.edition==='pax',pre='?prefilled_email='+encodeURIComponent(m.email);
     var plans=pax?[['Monthly','$33/mo',L.PM],['Yearly','$333/yr',L.PY],['Lifetime','$777 once',L.PL]]:[['Monthly','$44/mo',L.FM],['Yearly','$444/yr',L.FY],['Lifetime','$777 once',L.FL]];
+    // (Hunter 12/15) early users until Jan 31, 2027: $555 early-user lifetime, $777 supporter lifetime, or $33 monthly
+    var early=m.source==='legacy'&&L.EL&&Date.now()<Date.UTC(2027,1,1,6);
+    if(early)plans=[['Early-user lifetime','$555 once',L.EL],['Supporter lifetime','$777 once',L.PL],['Monthly','$33/mo',L.PM]];
     var planBtns=plans.map(function(x){return '<a style="'+btn+'" href="'+x[2]+pre+'">'+x[0]+' \u00b7 '+x[1]+'</a>'}).join('');
     var note=m.status==='paused'?'<p>Update your card in <b>Manage billing</b> and your code turns back on automatically.</p>':
       (m.status!=='active'?'<p>Your plan isn\u2019t active, so your code is off. You can rejoin from <a href="/#pricing">pricing</a>.</p>':'');
@@ -216,7 +219,7 @@ function members(){
      (m.download?'<div style="'+box+'"><h2 style="margin-top:0">Download HuntFlow</h2><p>Don\u2019t unzip it. In NinjaTrader: Tools &gt; Import &gt; NinjaScript Add-On &gt; pick the zip, click Yes, restart, then enter your code. Updates install from inside HuntFlow after that.</p>'+
        '<a style="'+btn+'" href="'+m.download+'">Download HuntFlow</a><a style="'+btn2+'" href="'+m.setup_video+'" target="_blank" rel="noopener">Setup video</a><a style="'+btn2+'" href="'+m.help+'">Help center</a></div>':'')+
      (m.paid||!free?'<div style="'+box+'"><h2 style="margin-top:0">Billing</h2><p>Change your card, see receipts, or cancel. To move to yearly or lifetime, email <a href="mailto:hunter@hunt4trades.com">hunter@hunt4trades.com</a> and we\u2019ll credit your current month.</p><button id="mbill" style="'+btn+'">Manage billing</button></div>':
-      (m.source!=='admin'?'<div style="'+box+'"><h2 style="margin-top:0">Choose a plan</h2><p>Your access is free'+(exp?' until '+exp:'')+'. Whenever you\u2019re ready, pick a plan'+(pax?' at the Pax room price':' at the founders\u2019 price')+'. Use this same email at checkout so it lands on your account.</p>'+planBtns+'</div>':''))+
+      (m.source!=='admin'?'<div style="'+box+'"><h2 style="margin-top:0">Choose a plan</h2><p>Your access is free'+(exp?' until '+exp:'')+'. Whenever you\u2019re ready, pick a plan'+(early?' (the $555 early-user price runs until January 31)':pax?' at the Pax room price':' at the founders\u2019 price')+'. Use this same email at checkout so it lands on your account.</p>'+planBtns+'</div>':''))+
      '<div style="'+box+'"><h2 style="margin-top:0">Contact info</h2><p style="color:#9aa2ad;font-size:14px">So we can reach you about updates and support. To change your email, contact support.</p>'+
        '<label>Name<input id="cd" style="'+inp+'" maxlength="30" value="'+(m.display||'').replace(/"/g,'&quot;')+'"></label>'+
        '<label>Phone (optional)<input id="cp" style="'+inp+'" maxlength="30" value="'+(m.phone||'').replace(/"/g,'&quot;')+'"></label>'+
@@ -235,11 +238,14 @@ function members(){
        '<label>Edition<select id="aee" style="'+inp+'"><option value="pax">Pax room</option><option value="standard">Standard</option></select></label>'+
        '<button id="aeb" style="'+btn+'">Add them</button><pre id="aeo" style="white-space:pre-wrap;color:#9aa2ad"></pre>'+
        '<h3>Members</h3><div id="aml" style="overflow-x:auto"><button id="amb" style="'+btn2+'">Load members</button></div>'+
+       '<h3>Partner requests</h3><div id="apl"><button id="apb" style="'+btn2+'">Load requests</button></div>'+
        '<h3>Updates list</h3><p style="color:#9aa2ad;font-size:14px">People who signed up for updates on the home page.</p><div id="asl"><button id="asb" style="'+btn2+'">Load list</button></div></div>':'')+
      '<p><button id="mout" style="'+btn2+'">Log out</button></p>'+
      (m.offer?'<div id="offer" style="position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="'+box+';max-width:520px;margin:0"><h2 style="margin-top:0">Welcome to the member area</h2>'+
        '<p>Thanks for being one of the first HuntFlow users. Your access stays free'+(exp?' until '+exp:'')+', and nothing changes in NinjaTrader.</p>'+
-       '<p>If you\u2019d like to support HuntFlow, you get the '+(pax?'Pax room':'founders\u2019')+' price, locked in for as long as you keep your plan:</p>'+planBtns+
+       (early?'<p>If HuntFlow has helped your trading and you\u2019d like to support it, I set aside a price just for early users, until <b>January 31</b>:</p>'+
+         '<p style="color:#9aa2ad;font-size:14px;margin-top:-6px">Lifetime is $999 for the public. <b>$555</b> is the early-user price. <b>$777</b> is the supporter price if you want to chip in a little more. Every update stays included either way.</p>':
+         '<p>If you\u2019d like to support HuntFlow, you get the '+(pax?'Pax room':'founders\u2019')+' price, locked in for as long as you keep your plan:</p>')+planBtns+
        '<p><button id="ono" style="'+btn2+'">Not now</button></p><p style="color:#9aa2ad;font-size:13px">You can find these anytime under Choose a plan.</p></div></div>':'');
     var o=document.getElementById('ono');if(o)o.onclick=function(){call('/me/offer-seen',{});var d=document.getElementById('offer');if(d)d.remove()};
     if(m.admin)admin();
@@ -252,6 +258,8 @@ function members(){
     var $=function(i){return document.getElementById(i)};
     $('aib').onclick=function(){call('/admin/invite',{label:$('ail').value,days:$('aid').value,edition:$('aie').value,uses:$('aiu').value}).then(function(j){$('aio').textContent=j.ok?j.code:(j.error||'Couldn\u2019t make it')})};
     $('aeb').onclick=function(){call('/admin/early',{list:$('ael').value,days:$('aed').value,edition:$('aee').value}).then(function(j){$('aeo').textContent=j.ok?j.result.join('\n'):(j.error||'Couldn\u2019t add')})};
+    $('apb').onclick=function(){call('/admin/partners').then(function(j){if(!j.ok)return;var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+      $('apl').innerHTML=j.partners.length?j.partners.map(function(r){return '<div style="border-top:1px solid #2a2f38;padding:8px 0"><b>'+e(r.name)+'</b> \u00b7 '+e(r.email)+' \u00b7 '+e(r.size)+' \u00b7 '+e(r.created.slice(0,10))+'<br><span style="color:#9aa2ad;white-space:pre-wrap">'+e(r.where_)+(r.note?'\n'+e(r.note):'')+'</span></div>'}).join(''):'<p>No requests yet.</p>'})};
     $('asb').onclick=function(){call('/admin/subscribers').then(function(j){if(!j.ok)return;$('asl').innerHTML='<p>'+j.subscribers.length+' signed up</p><textarea readonly rows="6" style="'+inp+';font-size:13px">'+j.subscribers.map(function(r){return r.email}).join('\n').replace(/</g,'&lt;')+'</textarea>'})};
     $('amb').onclick=function(){call('/admin/members').then(function(j){if(!j.ok)return;
       var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -272,6 +280,7 @@ function homeAlways(){
   if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Log in';a.title='Member area: your code, download and billing';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
   var ft=document.querySelector('.foot');
   if(ft&&!ft.querySelector('a[href="/members"]')){var f=document.createElement('a');f.href='/members';f.textContent='Member area';var hl=ft.querySelector('a[href="/help"]');(hl&&hl.parentNode===ft?ft:ft).insertBefore(f,hl?hl.nextSibling:null)}
+  if(ft&&!ft.querySelector('a[href="/partners"]')){var pa=document.createElement('a');pa.href='/partners';pa.textContent='Partners';ft.appendChild(pa)}
   if(!L.API||document.getElementById('h4t-upd'))return;
   var anchor=document.querySelector('.foot');if(!anchor)return;
   var s=document.createElement('section');s.id='h4t-upd';
@@ -289,6 +298,31 @@ function homeAlways(){
     .then(function(r){return r.json()}).then(function(j){m.textContent=j.ok?'You\u2019re on the list. Thanks!':(j.error||'Couldn\u2019t save that. Try again.')}).catch(function(){m.textContent='Couldn\u2019t save that. Try again.'})};
 }
 
+/* ---------- /partners: partnership / affiliate requests ---------- */
+function partners(){
+  var host=document.getElementById('h4t-partners');if(host)return;
+  var main=document.querySelector('main')||document.body;
+  var inp='display:block;width:100%;margin:6px 0 14px;padding:12px 14px;border-radius:8px;border:1px solid #2a2f38;background:#0b0d10;color:#F2F4F8;font-size:16px;box-sizing:border-box';
+  var d=document.createElement('div');d.id='h4t-partners';
+  d.style.cssText='max-width:680px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#F2F4F8';
+  d.innerHTML='<h1 style="font:700 40px \'Space Grotesk\',Inter,sans-serif;margin:0 0 10px">Partner with HuntFlow</h1>'+
+    '<p style="color:#c9ced6">Run a trading room, a YouTube channel or a community of futures traders? Tell me about it. Approved partners get a code their audience can use, and we work out the details together.</p>'+
+    '<form id="pf" style="margin-top:24px">'+
+    '<label>Your name<input id="pn" required maxlength="60" style="'+inp+'"></label>'+
+    '<label>Email<input id="pe" type="email" required autocomplete="email" style="'+inp+'"></label>'+
+    '<label>Where your audience is (links: room, channel, Discord, X\u2026)<textarea id="pw" required rows="3" maxlength="600" style="'+inp+'"></textarea></label>'+
+    '<label>About how many traders<input id="ps" maxlength="40" placeholder="200 in our room, 5k on YouTube" style="'+inp+'"></label>'+
+    '<label>Anything else<textarea id="pm" rows="3" maxlength="1000" style="'+inp+'"></textarea></label>'+
+    '<input id="ph" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">'+
+    '<button style="padding:12px 22px;border-radius:8px;border:0;background:#3D7BFF;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer">Send request</button>'+
+    '<p id="pr" style="color:#9aa2ad;min-height:22px"></p></form>';
+  main.innerHTML='';main.appendChild(d);document.title='Partners | HuntFlow by Hunt4Trades';
+  var g=function(i){return document.getElementById(i).value.trim()};
+  document.getElementById('pf').onsubmit=function(ev){ev.preventDefault();var r=document.getElementById('pr');if(!L.API){r.textContent='Email hunter@hunt4trades.com for now.';return}
+    r.textContent='Sending\u2026';fetch(L.API+'/partner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:g('pn'),email:g('pe'),where:g('pw'),size:g('ps'),note:g('pm'),website:g('ph')})})
+    .then(function(x){return x.json()}).then(function(j){r.textContent=j.ok?'Thanks! I\u2019ll get back to you by email.':(j.error||'Couldn\u2019t send. Try again.')}).catch(function(){r.textContent='Couldn\u2019t send. Try again.'})};
+}
+
 function start(){
   var p=location.pathname.replace(/\/+$/,'')||'/';
   if(p==='/')homeAlways();
@@ -296,6 +330,7 @@ function start(){
   else if(p==='/terms')terms();
   else if(p==='/paxgroup')pax();
   else if(p==='/members')members();
+  else if(p==='/partners')partners();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 // the home content is shown by another footer script; retry briefly in case it runs later

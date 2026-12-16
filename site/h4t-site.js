@@ -158,8 +158,11 @@ function members(){
   var API=L.API;
   page('<main class="h4p doc" id="mem"><h1>Member area</h1><p class="updated">Your HuntFlow code, download and billing.</p><div id="memv"></div></main>','Member area | HuntFlow by Hunt4Trades');
   var v=document.getElementById('memv'),TK='h4t_member';
-  function tok(){try{return localStorage.getItem(TK)||''}catch(e){return ''}}
-  function setTok(t){try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}}
+  // "Remember me" keeps the login in this browser for 30 days; without it the login ends when the browser closes
+  function tok(){try{return localStorage.getItem(TK)||sessionStorage.getItem(TK)||''}catch(e){return ''}}
+  function setTok(t,rem){try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);if(t)(rem===false?sessionStorage:localStorage).setItem(TK,t)}catch(e){}}
+  var REM='<label style="display:flex;gap:8px;align-items:center;margin:4px 0 12px;cursor:pointer"><input id="mrem" type="checkbox" checked style="width:18px;height:18px"> Remember me for 30 days</label>';
+  function rem(){var r=document.getElementById('mrem');return !r||r.checked}
   function call(path,body){var t=tok();return fetch(API+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},t?{Authorization:'Bearer '+t}:{}),body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})}).catch(function(){return {ok:false,error:'Couldn\u2019t reach the member service. Check your internet and try again.'}})}
   var box='background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:0 0 18px';
   var inp='width:100%;background:#0E0E0E;border:1px solid #3a3f48;border-radius:10px;color:#F2F4F8;padding:12px 14px;font:16px Inter,sans-serif;margin:6px 0 12px';
@@ -167,13 +170,23 @@ function members(){
   var btn2=btn.replace('#3D7BFF','#22262d')+';border:1px solid #3a3f48';
   function err(m){return m?'<p style="color:#ffb3bd;margin:8px 0 0">'+m+'</p>':''}
   function loginView(msg,email){
-    v.innerHTML='<div style="'+box+'"><h2 style="margin-top:0">Log in</h2><p>Enter your HuntFlow email. We\u2019ll email you a 6-digit code.</p>'+
-      '<label>Email<input id="me" type="email" autocomplete="email" style="'+inp+'" value="'+(email||'')+'"></label><button id="mb" style="'+btn+'">Email me a code</button>'+err(msg)+'</div>'+
+    v.innerHTML='<div style="'+box+'"><h2 style="margin-top:0">Log in</h2>'+
+      '<label>Email<input id="me" type="email" autocomplete="email" style="'+inp+'" value="'+(email||'').replace(/"/g,'&quot;')+'"></label>'+
+      '<label>Password<input id="mp" type="password" autocomplete="current-password" style="'+inp+'"></label>'+REM+
+      '<button id="mpl" style="'+btn+'">Log in</button>'+err(msg)+
+      '<p style="margin:16px 0 6px;color:#9aa2ad;font-size:14px">First time here, or forgot your password? We\u2019ll email you a 6-digit code, and you can set a password once you\u2019re in.</p>'+
+      '<button id="mb" style="'+btn2+'">Email me a code</button></div>'+
       '<p>Have an invite code? <a href="#" id="minv">Redeem it here</a>. Haven\u2019t joined yet? See <a href="/#pricing">pricing</a>. Need help? <a href="mailto:hunter@hunt4trades.com">hunter@hunt4trades.com</a></p>';
     document.getElementById('minv').onclick=function(ev){ev.preventDefault();redeemView()};
-    var go=function(){var e=document.getElementById('me').value.trim();if(!e)return;document.getElementById('mb').disabled=true;
+    var em=function(){return document.getElementById('me').value.trim()};
+    var code=function(){var e=em();if(!e)return loginView('Enter your HuntFlow email.');document.getElementById('mb').disabled=true;
       call('/login/start',{email:e}).then(function(j){j.ok?codeView(e):loginView(j.error,e)})};
-    document.getElementById('mb').onclick=go;document.getElementById('me').onkeydown=function(ev){if(ev.key==='Enter')go()};
+    var pw=function(){var e=em(),p=document.getElementById('mp').value;if(!e||!p)return loginView('Enter your email and password.',e);var r=rem();document.getElementById('mpl').disabled=true;
+      call('/login/password',{email:e,password:p,remember:r}).then(function(j){if(j.ok){setTok(j.token,r);load()}else loginView(j.error,e)})};
+    document.getElementById('mb').onclick=code;document.getElementById('mpl').onclick=pw;
+    document.getElementById('mp').onkeydown=function(ev){if(ev.key==='Enter')pw()};
+    document.getElementById('me').onkeydown=function(ev){if(ev.key==='Enter')document.getElementById('mp').focus()};
+    document.getElementById(email?'mp':'me').focus();
   }
   function redeemView(msg,email,name,code){
     var q=function(s){return (s||'').replace(/"/g,'&quot;')};
@@ -190,8 +203,8 @@ function members(){
   function codeView(email,msg){
     v.innerHTML='<div style="'+box+'"><h2 style="margin-top:0">Check your email</h2><p>If <b>'+email.replace(/</g,'&lt;')+'</b> is a HuntFlow member, a 6-digit code is on its way. It works for 10 minutes.</p>'+
       '<label>Code<input id="mc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="'+inp+';letter-spacing:6px;font-size:22px"></label>'+
-      '<button id="mv" style="'+btn+'">Log in</button><button id="mx" style="'+btn2+'">Use a different email</button>'+err(msg)+'</div>';
-    var go=function(){call('/login/verify',{email:email,code:document.getElementById('mc').value}).then(function(j){if(j.ok){setTok(j.token);load()}else codeView(email,j.error)})};
+      REM+'<button id="mv" style="'+btn+'">Log in</button><button id="mx" style="'+btn2+'">Back</button>'+err(msg)+'</div>';
+    var go=function(){var r=rem();call('/login/verify',{email:email,code:document.getElementById('mc').value,remember:r}).then(function(j){if(j.ok){setTok(j.token,r);load()}else codeView(email,j.error)})};
     document.getElementById('mv').onclick=go;document.getElementById('mc').onkeydown=function(ev){if(ev.key==='Enter')go()};
     document.getElementById('mx').onclick=function(){loginView('',email)};document.getElementById('mc').focus();
   }
@@ -225,6 +238,11 @@ function members(){
        '<label>Phone (optional)<input id="cp" style="'+inp+'" maxlength="30" value="'+(m.phone||'').replace(/"/g,'&quot;')+'"></label>'+
        '<label>Discord (optional)<input id="cdi" style="'+inp+'" maxlength="40" value="'+(m.discord||'').replace(/"/g,'&quot;')+'"></label>'+
        '<button id="csave" style="'+btn2+'">Save</button><span id="cmsg" style="margin-left:8px;color:#9aa2ad"></span></div>'+
+     '<div style="'+box+(m.has_password?'':';border-color:#3D7BFF')+'" id="pwbox"><h2 style="margin-top:0">'+(m.has_password?'Password':'Set your password')+'</h2>'+
+       '<p style="color:#9aa2ad;font-size:14px">'+(m.has_password?'Change it here. Your other devices are logged out when you do.':'So you can log in with your email and password from now on. At least 8 characters.')+'</p>'+
+       '<label>New password<input id="pw1" type="password" autocomplete="new-password" style="'+inp+'"></label>'+
+       '<label>Type it again<input id="pw2" type="password" autocomplete="new-password" style="'+inp+'"></label>'+
+       '<button id="pwsave" style="'+btn+'">'+(m.has_password?'Change password':'Set password')+'</button><span id="pwmsg" style="margin-left:8px;color:#9aa2ad"></span></div>'+
      (m.admin?'<div style="'+box+'" id="adm"><h2 style="margin-top:0">Admin</h2><p style="color:#9aa2ad">Only you see this.</p>'+
        '<h3>Make an invite code</h3><p style="color:#9aa2ad;font-size:14px">Free access for someone (a longer trial, family). They redeem it on this page with their email.</p>'+
        '<label>Who it\u2019s for<input id="ail" style="'+inp+'" maxlength="60" placeholder="Dad"></label>'+
@@ -253,6 +271,10 @@ function members(){
     var mb=document.getElementById('mbill');if(mb)mb.onclick=function(){var b=this;b.textContent='Opening\u2026';call('/me/billing',{}).then(function(j){if(j.url)location.href=j.url;else b.textContent='Manage billing'})};
     document.getElementById('csave').onclick=function(){call('/me/contact',{display:document.getElementById('cd').value,phone:document.getElementById('cp').value,discord:document.getElementById('cdi').value}).then(function(j){document.getElementById('cmsg').textContent=j.ok?'Saved':(j.error||'Couldn\u2019t save')})};
     document.getElementById('mout').onclick=function(){call('/logout',{}).then(function(){setTok('');loginView()})};
+    document.getElementById('pwsave').onclick=function(){var a=document.getElementById('pw1').value,b=document.getElementById('pw2').value,o=document.getElementById('pwmsg');
+      if(a.length<8){o.textContent='Use at least 8 characters.';return}if(a!==b){o.textContent='The two don\u2019t match.';return}
+      o.textContent='Saving\u2026';call('/me/password',{password:a}).then(function(j){if(j.ok){o.textContent='Saved. Next time, log in with your email and password.';document.getElementById('pw1').value='';document.getElementById('pw2').value=''}else o.textContent=j.error||'Couldn\u2019t save'})};
+    if(!m.has_password&&!m.offer){var pb=document.getElementById('pwbox');if(pb&&location.hash!=='#top')setTimeout(function(){try{pb.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},300)}
   }
   function admin(){
     var $=function(i){return document.getElementById(i)};

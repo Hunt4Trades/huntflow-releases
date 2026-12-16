@@ -267,6 +267,9 @@ function members(){
        '<label>Edition<select id="aee" style="'+inp+'"><option value="pax">Pax room</option><option value="standard">Standard</option></select></label>'+
        '<label>Type<select id="aek" style="'+inp+'"><option value="early">Early user (sees your plans once)</option><option value="contributor">Founding Member (no cost, sees plans like early users)</option><option value="contributor_quiet">Founding Member, quiet (no pop-up; plans only behind Manage plan)</option><option value="friend">Friend (Standard edition, sees friends\u2019 prices $33 / $333 / $777)</option></select></label>'+
        '<button id="aeb" style="'+btn+'">Add them</button><pre id="aeo" style="white-space:pre-wrap;color:#9aa2ad"></pre>'+
+       '<h3>Email a group</h3><p style="color:#9aa2ad;font-size:14px">Each person gets their own email from Hunter at Hunt4Trades. Anyone who already got it is skipped. Preview first, then send yourself a test.</p>'+
+       '<label>Group<select id="agg" style="'+inp+'"><option value="founding">Founding Members (Courtney, Will, Suket, Jason)</option><option value="quiet">Founding Member, quiet (Derek)</option><option value="paxearly">Pax early users</option><option value="friends">Friends</option></select></label>'+
+       '<button id="agp" style="'+btn2+'">Preview</button><button id="agt" style="'+btn2+'">Send me a test</button><button id="ags" style="'+btn+'">Send to this group</button><div id="ago" style="margin-top:10px"></div>'+
        '<h3>Members</h3><div id="aml" style="overflow-x:auto"><button id="amb" style="'+btn2+'">Load members</button></div>'+
        '<h3>Partner requests</h3><div id="apl"><button id="apb" style="'+btn2+'">Load requests</button></div>'+
        '<h3>Updates list</h3><p style="color:#9aa2ad;font-size:14px">People who signed up for updates on the home page.</p><div id="asl"><button id="asb" style="'+btn2+'">Load list</button></div></div>':'')+
@@ -292,6 +295,18 @@ function members(){
     var $=function(i){return document.getElementById(i)};
     $('aib').onclick=function(){call('/admin/invite',{label:$('ail').value,days:$('aid').value,edition:$('aie').value,uses:$('aiu').value}).then(function(j){$('aio').textContent=j.ok?j.code:(j.error||'Couldn\u2019t make it')})};
     $('aeb').onclick=function(){call('/admin/early',{list:$('ael').value,days:$('aed').value,edition:$('aee').value,kind:$('aek').value}).then(function(j){$('aeo').textContent=j.ok?j.result.join('\n'):(j.error||'Couldn\u2019t add')})};
+    var gx=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    $('agp').onclick=function(){$('ago').textContent='Loading\u2026';call('/admin/email',{group:$('agg').value,action:'preview'}).then(function(j){if(!j.ok){$('ago').textContent=j.error||'Couldn\u2019t load';return}
+      var left=j.recipients.filter(function(r){return !r.sent}).length;
+      $('ago').innerHTML='<p><b>'+gx(j.label)+'</b>: '+j.recipients.length+' in this group, '+left+' not emailed yet.</p>'+
+        '<pre style="white-space:pre-wrap;color:#9aa2ad;font-size:13px">'+(j.recipients.map(function(r){return gx(r.display||'')+' <'+gx(r.email)+'>'+(r.sent?'  (sent '+gx(r.sent.slice(0,16))+')':'')}).join('\n')||'Nobody yet. Add them under Add early users first.')+'</pre>'+
+        '<p style="color:#9aa2ad;font-size:14px">Subject: '+gx(j.subject)+'</p><iframe id="agf" style="width:100%;height:760px;border:1px solid #2a2f38;border-radius:10px;background:#0E0E0E"></iframe>';
+      $('agf').srcdoc=j.html;$('ags').setAttribute('data-n',left)})};
+    $('agt').onclick=function(){$('ago').textContent='Sending a test\u2026';call('/admin/email',{group:$('agg').value,action:'test'}).then(function(j){$('ago').textContent=j.result||j.error||'Done'})};
+    $('ags').onclick=function(){var n=$('ags').getAttribute('data-n');if(n===null){$('ago').textContent='Click Preview first so you can check the list and the email.';return}
+      if(!confirm('Send this email to '+n+' people in \u201c'+$('agg').options[$('agg').selectedIndex].text+'\u201d? Each gets their own copy.'))return;
+      $('ago').textContent='Sending\u2026 (about a second per person)';call('/admin/email',{group:$('agg').value,action:'send'}).then(function(j){$('ago').innerHTML='<pre style="white-space:pre-wrap;color:#9aa2ad;font-size:13px">'+gx((j.result||[j.error||'Couldn\u2019t send']).join('\n'))+'</pre>';$('ags').removeAttribute('data-n')})};
+    $('agg').onchange=function(){$('ags').removeAttribute('data-n');$('ago').textContent=''};
     $('apb').onclick=function(){call('/admin/partners').then(function(j){if(!j.ok)return;var e=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
       $('apl').innerHTML=j.partners.length?j.partners.map(function(r){return '<div style="border-top:1px solid #2a2f38;padding:8px 0"><b>'+e(r.name)+'</b> \u00b7 '+e(r.email)+' \u00b7 '+e(r.size)+' \u00b7 '+e(r.created.slice(0,10))+'<br><span style="color:#9aa2ad;white-space:pre-wrap">'+e(r.where_)+(r.note?'\n'+e(r.note):'')+'</span></div>'}).join(''):'<p>No requests yet.</p>'})};
     $('asb').onclick=function(){call('/admin/subscribers').then(function(j){if(!j.ok)return;$('asl').innerHTML='<p>'+j.subscribers.length+' signed up</p><textarea readonly rows="6" style="'+inp+';font-size:13px">'+j.subscribers.map(function(r){return r.email}).join('\n').replace(/</g,'&lt;')+'</textarea>'})};

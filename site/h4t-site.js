@@ -110,12 +110,8 @@ function plansHtml(P){
   '<a class="buy" href="'+p.url+'">'+p.cta+'</a>'+(p.note?'<div class="note">'+p.note+'</div>':'')+'</div>'}).join('');
 }
 // (Hunter 12/16) list what's included instead of 'Everything in HuntFlow'
-var INC=['HuntDOM ladder: bids and offers, recent volume, pulls and stacks','Heatmap of resting liquidity with trade bubbles','Footprint and candle charts with volume profiles and VWAP','HuntBoard: every market on one quote board','Click-to-trade with brackets, hotkeys and risk guard','30-second opening range levels on the DOM and charts'];
-var INCL='<section class="inc"><h2>Every plan includes everything</h2><div class="grid">'+
- '<div><h3>HuntDOM</h3><p>The ladder: bids and offers, pulls and stacks, profiles, tape speed dial, brackets and risk guard.</p></div>'+
- '<div><h3>HuntCharts</h3><p>Heatmap, footprint and candles in tabs, with VWAP, profiles and chart trading.</p></div>'+
- '<div><h3>HuntBoard</h3><p>Every market\u2019s day, week, month, quarter and year on one board, with tape speed.</p></div>'+
- '<div><h3>Updates and support</h3><p>One-click updates, the help center and support from inside the app.</p></div></div></section>';
+var INC=['HuntDOM: the ladder with bids and offers, recent volume, pulls and stacks','Heatmap: resting liquidity with trade bubbles','Footprint and candles: with volume profiles and VWAP','HuntBoard: every market on one quote board','Click-to-trade: brackets, hotkeys and risk guard on the DOM and charts','Opening range levels: the 30-second opening range on every window'];
+var INCL='<section class="inc"><h2>Every plan includes every tool</h2><div class="grid">'+INC.map(function(x){var k=x.indexOf(': ');return '<div><p>'+(k>0?'<b>'+x.slice(0,k)+'</b><br>'+x.slice(k+2):x)+'</p></div>'}).join('')+'<div><p><b>Updates and support</b><br>One-click updates, the Help Center and support from inside the app</p></div></div></section>';
 function faq(price){return '<section class="faq"><h2>Before you buy</h2>'+
  '<details><summary>What do I need?</summary><p>NinjaTrader 8 desktop on Windows (a Mac works through Parallels) and a data connection with market depth. HuntFlow uses your NinjaTrader data; there\u2019s no extra data subscription.</p></details>'+
  price+
@@ -135,17 +131,17 @@ function home(){
 function pricingSection(sp){
   var full=!!sp.full;
   var P=full?[
-   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',now:55,per:'/month',f:INC,cta:'Start 7-day free trial',url:L.RM,note:'Free for 7 days, then $55/month. Cancel before day 7 and you won\u2019t be charged.'},
-   {t:'Yearly',s:'About two months free compared with monthly.',now:555,per:'/year',f:INC,cta:'Start yearly',url:L.RY,best:true},
-   {t:'Lifetime',s:'Pay once, keep it.',now:999,per:' once',f:INC,cta:'Get lifetime',url:L.RL}]:[
-   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',was:55,now:44,per:'/month',save:'Founders\u2019 price: $44/month for as long as you stay',f:INC,cta:'Start 7-day free trial',url:L.FM,note:'Free for 7 days, then $44/month. Cancel before day 7 and you won\u2019t be charged.'},
-   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:444,per:'/year',save:'Save $111 \u00b7 founders\u2019 price kept on renewal',f:INC,cta:'Start yearly',url:L.FY,best:true},
-   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222 \u00b7 founders\u2019 price',f:INC,cta:'Get lifetime',url:L.FL}];
+   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',now:55,per:'/month',f:['7-day free trial, card required','Cancel any time','All updates while subscribed'],cta:'Start 7-day free trial',url:L.RM,note:'Free for 7 days, then $55/month. Cancel before day 7 and you won\u2019t be charged.'},
+   {t:'Yearly',s:'About two months free compared with monthly.',now:555,per:'/year',f:['Best value: about $46 a month','14-day money-back guarantee','All updates while subscribed'],cta:'Start yearly',url:L.RY,best:true},
+   {t:'Lifetime',s:'Pay once, keep it.',now:999,per:' once',f:['Pay once, no renewals ever','Every future update included','14-day money-back guarantee'],cta:'Get lifetime',url:L.RL}]:[
+   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',was:55,now:44,per:'/month',save:'Founders\u2019 price: $44/month for as long as you stay',f:['7-day free trial, card required','$44 locked in for as long as you stay subscribed','Cancel any time'],cta:'Start 7-day free trial',url:L.FM,note:'Free for 7 days, then $44/month. Cancel before day 7 and you won\u2019t be charged.'},
+   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:444,per:'/year',save:'Save $111 \u00b7 founders\u2019 price kept on renewal',f:['Best value: about $37 a month','Founders\u2019 price kept on every renewal','Takes one of the 33 founders\u2019 spots','14-day money-back guarantee'],cta:'Start yearly',url:L.FY,best:true},
+   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222 \u00b7 founders\u2019 price',f:['Pay once, no renewals ever','Every future update included','Takes one of the 33 founders\u2019 spots','14-day money-back guarantee'],cta:'Get lifetime',url:L.FL}];
   var spotsTxt=full?'Regular pricing':sp.show?(sp.left+' of 33 founders\u2019 spots left'):'Limited to 33 founders\u2019 spots';
   var sec=document.createElement('section');sec.id='pricing';sec.className='h4p';
   sec.innerHTML='<div class="sale"><span class="tag"><b></b>'+(full?'Now available':'Early access \u00b7 '+spotsTxt)+'</span>'+
    '<h2>Trade the open with <span>HuntFlow</span></h2><p>The DOM, heatmap, footprint and quote board, all inside the NinjaTrader 8 you already use.'+(full?'':' Join early, lock in the founders\u2019 price.')+'</p></div>'+
-   '<section class="plans">'+plansHtml(P)+'</section>'+
+   '<section class="plans">'+plansHtml(P)+'</section>'+INCL+
    faq(full?'':'<details><summary>What\u2019s the founders\u2019 price?</summary><p>Join during early access and you pay $44 a month, $444 a year or $777 lifetime instead of the regular $55, $555 or $999. Founders\u2019 prices last until 33 founders\u2019 spots are taken (yearly and lifetime plans take a spot). Monthly and yearly founders keep their price for as long as they stay subscribed.</p></details>');
   return sec;
 }
@@ -191,11 +187,11 @@ function terms(){page('<main class="h4p doc">'+"\n<h1>Terms, billing and refunds
 function pax(){
   var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);
   var P=[
-   {t:'Monthly',s:'Free for 14 days. Card required, cancel anytime.',was:55,now:33,per:'/month',save:'Room price: $33/month for as long as you stay',f:['Pax room edition'].concat(INC),cta:'Start 14-day free trial',url:L.PM,note:'Free for 14 days, then $33/month. Cancel before day 14 and you won\u2019t be charged.'},
-   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:333,per:'/year',save:'Save $222 \u00b7 room price kept on renewal',f:['Pax room edition'].concat(INC),cta:'Start yearly',url:L.PY,best:true},
-   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222',f:['Pax room edition'].concat(INC),cta:'Get lifetime',url:L.PL}];
+   {t:'Monthly',s:'Free for 14 days. Card required, cancel anytime.',was:55,now:33,per:'/month',save:'Room price: $33/month for as long as you stay',f:['Pax room edition','14-day free trial, card required','$33 room price locked while you stay subscribed','Cancel any time'],cta:'Start 14-day free trial',url:L.PM,note:'Free for 14 days, then $33/month. Cancel before day 14 and you won\u2019t be charged.'},
+   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:333,per:'/year',save:'Save $222 \u00b7 room price kept on renewal',f:['Pax room edition','Best value: about $28 a month','Room price kept on every renewal','14-day money-back guarantee'],cta:'Start yearly',url:L.PY,best:true},
+   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222',f:['Pax room edition','Pay once, no renewals ever','Every future update included','14-day money-back guarantee'],cta:'Get lifetime',url:L.PL}];
   page('<div class="h4p"><div class="sale"><span class="tag"><b></b>Pax room members</span><h2>HuntFlow for the <span>Pax room</span></h2><p>Your room price, kept for as long as you stay subscribed. Includes the Pax room edition of HuntFlow.</p></div>'+
-   '<section class="plans">'+plansHtml(P)+'</section>'+
+   '<section class="plans">'+plansHtml(P)+'</section>'+INCL+
    faq('<details><summary>What\u2019s the room price?</summary><p>Pax room members pay $33 a month, $333 a year or $777 lifetime instead of the regular $55, $555 or $999. Monthly and yearly keep that price for as long as you stay subscribed. Please keep this page within the room.</p></details>')+'</div>','HuntFlow for the Pax room');
 }
 

@@ -61,6 +61,19 @@ var CSS=`
 .h4p .mini p{margin:4px 0 14px;color:var(--mute);font-size:14px}
 .h4p .mini .buy{margin-top:auto;padding:11px;min-height:0}
 @media(max-width:700px){.h4p .mini{grid-template-columns:minmax(0,1fr)}}
+/* (Hunter 12/16) hover life: buttons lift and glow, cards rise */
+#h4t .btn,.h4p .buy,.h4p .cta{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,filter .16s ease}
+#h4t .btn:hover,.h4p .buy:hover,.h4p .cta:hover{transform:translateY(-2px)}
+#h4t .btn:active,.h4p .buy:active,.h4p .cta:active{transform:translateY(0) scale(.98)}
+#h4t .btn.blue:hover,.h4p .best .buy:hover,.h4p .cta:hover{box-shadow:0 10px 26px rgba(61,123,255,.38);filter:brightness(1.08)}
+#h4t .btn:not(.blue):hover,.h4p .plan:not(.best) .buy:hover,.h4p .mini .m:not(.best) .buy:hover{border-color:#3D7BFF;background:#1d2433;box-shadow:0 8px 22px rgba(61,123,255,.18)}
+.h4p .plan,.h4p .mini .m{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.h4p .plan:hover,.h4p .mini .m:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(0,0,0,.45)}
+.h4p .plan:not(.best):hover,.h4p .mini .m:not(.best):hover{border-color:#3a4a72}
+.h4p .plan.best:hover{box-shadow:0 0 0 1px var(--blue),0 30px 70px rgba(61,123,255,.22)}
+#h4t nav a{transition:color .15s ease,background-color .15s ease}
+.h4p .striphead .cmp:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){#h4t .btn,.h4p .buy,.h4p .cta,.h4p .plan,.h4p .mini .m{transition:none}#h4t .btn:hover,.h4p .buy:hover,.h4p .cta:hover,.h4p .plan:hover,.h4p .mini .m:hover{transform:none}}
 @media(max-width:860px){.h4p .plans{grid-template-columns:minmax(0,1fr);max-width:520px}.h4p .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.h4p .grid{grid-template-columns:minmax(0,1fr)}}
 body.h4t-page{margin:0;background:#0E0E0E}

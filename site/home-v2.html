@@ -11,6 +11,18 @@
 #h4t.nh .btn{min-height:48px;padding:0 22px}
 #h4t.nh .bar{max-width:1440px;padding:12px max(4vw,20px)}
 #h4t.nh nav .btn{min-height:40px;color:#fff;margin-left:8px}
+#h4t.nh .bar .brand{flex:none;white-space:nowrap}
+#h4t.nh .mbtn,#h4t.nh .cta-m{display:none}
+@media(max-width:1100px){
+#h4t.nh .bar{flex-wrap:nowrap!important;position:relative;gap:10px}
+#h4t.nh .cta-m{display:inline-flex;margin-left:auto;min-height:40px;padding:0 16px;color:#fff;white-space:nowrap}
+#h4t.nh .mbtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid #33363c;background:#1c1d21;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;flex:none}
+#h4t.nh .bar nav{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0!important;padding:6px max(4vw,20px) 14px;background:#0f1013;border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#h4t.nh .bar nav.open{display:flex!important}
+#h4t.nh .bar nav.open a{display:block!important;padding:13px 2px!important;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;background:none}
+#h4t.nh .bar nav.open a.btn{display:none!important}
+}
+@media(max-width:480px){#h4t.nh .bar .brand .pf{display:none}#h4t.nh .bar .brand{font-size:15px;letter-spacing:.02em}#h4t.nh .bar .brand svg{width:28px;height:28px}#h4t.nh .cta-m{padding:0 12px;font-size:14px}}
 #h4t.nh .nhero{padding:clamp(56px,8vw,88px) 0 clamp(48px,6vw,72px);text-align:center;background:linear-gradient(180deg,#0f1115 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
 #h4t.nh .nhero h1{font-size:clamp(36px,5vw,58px);line-height:1.06;max-width:21ch;margin:0 auto}
 #h4t.nh .nhero .lead{margin:22px auto 0}
@@ -78,8 +90,6 @@
 #h4t.nh .legalbox{margin-top:28px}
 #h4t.nh #h4t-upd{margin:0 0 40px;border:1px solid var(--line)!important;border-radius:14px}
 #h4t.nh details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0;margin:0}
-@media(max-width:800px){#h4t.nh nav a[href="#huntdom"],#h4t.nh nav a[href="/help"]{display:none!important}}
-@media(max-width:560px){#h4t.nh nav a[href="/pricing"]:not(.btn),#h4t.nh .brand .pf{display:none!important}#h4t.nh .bar{flex-wrap:nowrap}#h4t.nh nav{flex-wrap:nowrap}#h4t.nh nav a{padding:8px 6px;white-space:nowrap;font-size:14px}#h4t.nh nav .btn{padding:0 12px;margin-left:4px}#h4t.nh .bar{gap:10px}#h4t.nh .bar .brand{letter-spacing:.02em;font-size:15px}#h4t.nh .bar .brand svg{width:28px;height:28px}#h4t.nh .stats>div{padding:24px}}
 @media(max-width:860px){#h4t.nh .stats,#h4t.nh .steps,#h4t.nh .cards,#h4t.nh .hs,#h4t.nh .split{grid-template-columns:minmax(0,1fr)}#h4t.nh .stats>div{border-right:0;border-bottom:1px solid var(--line)}#h4t.nh .split.flip>div:first-child{order:0}}
 </style>
 <header class="top"><div class="bar">
@@ -89,6 +99,7 @@
 <nav id="nav">
 <a href="#huntdom">HuntDOM</a><a href="#huntcharts">HuntCharts</a><a href="#huntboard">HuntBoard</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a href="/members">Member area</a><a class="btn blue" href="/pricing" style="color:#fff;min-height:40px">Start free trial</a>
 </nav>
+<a class="btn blue cta-m" href="/pricing">Start free trial</a><button type="button" class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
 </div></header>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mark" viewBox="0 0 240 240">
 <circle cx="120" cy="120" r="96" fill="#2A2A2A"/>
@@ -231,6 +242,7 @@ const onHome=['/','/home','/home/'].includes(location.pathname);
 if(onHome){root.hidden=false;document.body.classList.add('h4t-home');document.body.appendChild(root)}else{root.remove()}
 const CLIPS={"dom-hero":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/full-layout.mp4","dom":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntdom-open.mp4","heatmap":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/heatmap-open.mp4","footprint":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/footprint-dom.mp4","candles":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/candles.mp4","brackets":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/dom-brackets.mp4","scan":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntboard.mp4"};
 document.querySelectorAll('#h4t video.clip').forEach(v=>{const s=CLIPS[v.dataset.clip];const box=v.closest('figure')||v;if(s){v.src=s}else{box.style.display='none'}});
+{const nb=document.getElementById('mbtn'),nv=document.getElementById('nav');if(nb&&nv){const set=o=>{nv.classList.toggle('open',o);nb.setAttribute('aria-expanded',o?'true':'false');nb.innerHTML=o?'&#10005;':'&#9776;'};nb.addEventListener('click',e=>{e.stopPropagation();set(!nv.classList.contains('open'))});nv.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('click',e=>{if(!e.target.closest('.bar'))set(false)})}}
 const openHash=()=>{const d=document.querySelector('details'+location.hash);if(d&&location.hash.length>1){d.open=true}};
 window.addEventListener('hashchange',openHash);openHash();
 const setTab=t=>{const v=document.getElementById('hcv');if(!v||!CLIPS[t]||v.dataset.clip===t)return;v.dataset.clip=t;v.src=CLIPS[t];v.play&&v.play().catch(()=>{});document.querySelectorAll('#h4t .tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===t))};

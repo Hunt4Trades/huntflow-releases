@@ -88,7 +88,7 @@ function plansHtml(P){
 var INCL='<section class="inc"><h2>Every plan includes everything</h2><div class="grid">'+
  '<div><h3>HuntDOM</h3><p>The ladder: bids and offers, pulls and stacks, profiles, tape speed dial, brackets and risk guard.</p></div>'+
  '<div><h3>HuntCharts</h3><p>Heatmap, footprint and candles in tabs, with VWAP, profiles and chart trading.</p></div>'+
- '<div><h3>HuntScan</h3><p>Every market\u2019s day, week, month, quarter and year on one board, with tape speed.</p></div>'+
+ '<div><h3>HuntBoard</h3><p>Every market\u2019s day, week, month, quarter and year on one board, with tape speed.</p></div>'+
  '<div><h3>Updates and support</h3><p>One-click updates, the help center and support from inside the app.</p></div></div></section>';
 function faq(price){return '<section class="faq"><h2>Before you buy</h2>'+
  '<details><summary>What do I need?</summary><p>NinjaTrader 8 desktop on Windows (a Mac works through Parallels) and a data connection with market depth. HuntFlow uses your NinjaTrader data; there\u2019s no extra data subscription.</p></details>'+
@@ -337,7 +337,7 @@ function members(){
 function homeAlways(){
   var nav=document.querySelector('.bar nav');
   // (12/16) keep the top menu on one line with "Member area": tablets drop Video / NinjaTrader, phones also About / HuntFlow (all still on the page)
-  if(nav&&!document.getElementById('h4t-navfit')){var nf=document.createElement('style');nf.id='h4t-navfit';nf.textContent='.bar nav a[href="#video"],.bar nav a[href="#ninjatrader"]{display:none!important}@media(max-width:480px){.bar nav a[href="#about"],.bar nav a[href="#huntflow"]{display:none!important}}';document.head.appendChild(nf)}
+  if(nav&&!document.getElementById('h4t-navfit')){var nf=document.createElement('style');nf.id='h4t-navfit';nf.textContent='.bar nav a[href="#video"],.bar nav a[href="#ninjatrader"]{display:none!important}@media(max-width:800px){.bar nav a[href="#huntcharts"],.bar nav a[href="#huntboard"]{display:none!important}}@media(max-width:480px){.bar nav a[href="#about"],.bar nav a[href="#huntdom"]{display:none!important}}';document.head.appendChild(nf)}
   if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Member area';a.title='Your code, download and billing';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
   var ft=document.querySelector('.foot');
   if(ft&&!ft.querySelector('a[href="/members"]')){var f=document.createElement('a');f.href='/members';f.textContent='Member area';var hl=ft.querySelector('a[href="/help"]');(hl&&hl.parentNode===ft?ft:ft).insertBefore(f,hl?hl.nextSibling:null)}

@@ -26,7 +26,7 @@ const S=[
 {t:'Welcome',a:[
 {id:'what-is-huntflow',t:'What HuntFlow is',s:'One NinjaTrader 8 add-on with a DOM, charts, a quote board and a positions window.',b:`
 <p>HuntFlow is a single add-on that runs inside the NinjaTrader 8 desktop platform. No second platform and no second data feed: it uses the market data from your NinjaTrader connection.</p>
-${T(['Window','What it is'],[['HuntDOM','The ladder. Order entry, bids and offers, recent volume, pulls and stacks, profiles, levels and the tape speed dial.'],['HuntCharts','Heatmap, footprint and candle charts in tabs, with studies, chart trading and drawing tools.'],['HuntScan','The quote board: day, week, month, quarter and year for every market you follow, with tape speed.'],['Hunt4Trades window','Every account\'s positions and today\'s P&L, with buttons to open everything else.']])}
+${T(['Window','What it is'],[['HuntDOM','The ladder. Order entry, bids and offers, recent volume, pulls and stacks, profiles, levels and the tape speed dial.'],['HuntCharts','Heatmap, footprint and candle charts in tabs, with studies, chart trading and drawing tools.'],['HuntBoard','The quote board: day, week, month, quarter and year for every market you follow, with tape speed.'],['Hunt4Trades window','Every account\'s positions and today\'s P&L, with buttons to open everything else.']])}
 <p>Open them from the Hunt4Trades window buttons, or from ${P('New \u25b8 HuntFlow')} in the Control Center.</p>`},
 {id:'requirements',t:'Requirements',s:'What you need before installing.',b:`
 <ul><li><strong>NinjaTrader 8</strong> desktop (8.1.x) on Windows. A Mac works through Windows on Parallels.</li>
@@ -204,9 +204,9 @@ ${T(['Shortcut','Tool'],[[K('Alt+T'),'Trend line'],[K('Alt+H'),'Horizontal line'
 <li>Drag an order line to move it (Esc cancels). Hover an order tag for \u25b2 \u25bc \u00d7; hovering a stop shows its dollar risk.</li>
 <li>With a HuntDOM on the same account and contract, chart entries go through it and get its bracket, size and risk check. HuntDOM's LOCK blocks chart orders too.</li></ul>`}]}
 ]},
-{id:'scan',t:'HuntScan',ic:'grid',d:'The quote board: every market\'s day, week, month, quarter and year, with tape speed.',subs:[
+{id:'scan',t:'HuntBoard',ic:'grid',d:'The quote board: every market\'s day, week, month, quarter and year, with tape speed.',subs:[
 {t:'The board',a:[
-{id:'huntscan',t:'HuntScan quote board',s:'Every market at a glance.',b:`
+{id:'huntscan',t:'HuntBoard quote board',s:'Every market at a glance.',b:`
 <p>Open it with the <strong>Board</strong> button on the Hunt4Trades window, or ${P('New \u25b8 HuntFlow \u25b8 BOARD')}.</p>
 <ul><li><strong>Add a market:</strong> right-click \u25b8 Add instrument\u2026 Type the month too (ES 03-27) to pick a contract.</li>
 <li>Blocks for the day (from 18:00 ET), week, month, quarter and year, each with open, high, low, last and change.</li>
@@ -251,7 +251,7 @@ ${VID('flipping through the color schemes')}
 {id:'request-access',t:'Request access',s:'HuntFlow is invite-only.',b:`<p>Request access from the <a href="https://hunt4trades.com/#trial">Hunt4Trades website</a>. Once approved, you get the download, your personal access code and the setup steps.</p>`}]},
 {t:'Fix a problem',a:[
 {id:'import-errors',t:'It won\'t import or compile',s:'Duplicate names, errors in other files and other import problems.',b:`
-<ul><li><strong>Duplicate name errors:</strong> an older HuntFlow is still installed (remove it in ${P('Tools \u25b8 Remove NinjaScript Assembly\u2026')}), or an old HuntDom.cs, HuntFlow.cs, HuntBoard.cs or HuntScan.cs file is still in Documents\\NinjaTrader 8\\bin\\Custom\\AddOns\\ (delete it). Then restart.</li>
+<ul><li><strong>Duplicate name errors:</strong> an older HuntFlow is still installed (remove it in ${P('Tools \u25b8 Remove NinjaScript Assembly\u2026')}), or an old HuntDom.cs, HuntFlow.cs, HuntBoard.cs or HuntBoard.cs file is still in Documents\\NinjaTrader 8\\bin\\Custom\\AddOns\\ (delete it). Then restart.</li>
 <li><strong>Errors in other files:</strong> NinjaTrader compiles every script together, so one broken indicator stops everything. If the error names another file, fix or remove that file.</li>
 <li><strong>Unzipped the file:</strong> import the original .zip, not its contents.</li>
 <li><strong>Documents is on OneDrive:</strong> see <a href="#onedrive">Check OneDrive</a>.</li></ul>`},

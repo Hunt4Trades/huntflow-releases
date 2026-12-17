@@ -119,7 +119,7 @@ function homeBuild(root,sp){
    {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222 \u00b7 founders\u2019 price',f:['Everything in HuntFlow','14-day money-back guarantee','Every future update','No renewals'],cta:'Get lifetime',url:L.FL}];
   var spotsTxt=full?'Regular pricing':sp.show?(sp.left+' of 33 founders\u2019 spots left'):'Limited to 33 founders\u2019 spots';
   var sec=document.createElement('section');sec.id='pricing';sec.className='h4p';
-  sec.innerHTML='<div class="sale"><span class="tag"><b></b>'+(full?'HuntFlow':'Early access')+' \u00b7 '+spotsTxt+'</span>'+
+  sec.innerHTML='<div class="sale"><span class="tag"><b></b>'+(full?'Now available':'Early access \u00b7 '+spotsTxt)+'</span>'+
    '<h2>Trade the open with <span>HuntFlow</span></h2><p>The DOM, heatmap, footprint and quote board, all inside the NinjaTrader 8 you already use.'+(full?'':' Join early, lock in the founders\u2019 price.')+'</p></div>'+
    '<section class="plans">'+plansHtml(P)+'</section>'+INCL+
    faq(full?'':'<details><summary>What\u2019s the founders\u2019 price?</summary><p>Join during early access and you pay $44 a month, $444 a year or $777 lifetime instead of the regular $55, $555 or $999. Founders\u2019 prices last until 33 founders\u2019 spots are taken (yearly and lifetime plans take a spot). Monthly and yearly founders keep their price for as long as they stay subscribed.</p></details>');

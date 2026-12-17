@@ -61,6 +61,10 @@ var CSS=`
 .h4p .mini p{margin:4px 0 14px;color:var(--mute);font-size:14px}
 .h4p .mini .buy{margin-top:auto;padding:11px;min-height:0}
 .h4p .mini .all{color:#cfdcff}
+.h4p.strip.inslot{padding:0;max-width:none}
+.h4p .mini ul{list-style:none;padding:0;margin:0 0 18px}
+.h4p .mini li{padding-left:22px;position:relative;margin:0 0 8px;color:#cfd4db;font-size:15px;line-height:1.45}
+.h4p .mini li:before{content:'\\2713';position:absolute;left:0;top:0;color:#3D7BFF}
 .h4p .incl{border-top:1px solid var(--line);padding-top:14px;margin:0 0 22px}
 .h4p .incl>span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
 .h4p .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
@@ -157,17 +161,19 @@ function pricingSection(sp){
 /* (Hunter 12/16 19:13) the full pricing lives on its own page, /pricing; the home page gets a short strip right under the first (full layout) video */
 function stripHtml(sp){
   var full=!!sp.full,tag=full?'Now available':'Early access \u00b7 '+(sp.show?(sp.left+' of 33 founders\u2019 spots left'):'Limited to 33 founders\u2019 spots');
-  var C=full?[['Monthly','$55','/month','7-day free trial',L.RM,'Start free trial'],['Yearly','$555','/year','About two months free',L.RY,'Start yearly',1],['Lifetime','$999',' once','Pay once, keep it',L.RL,'Get lifetime']]
-            :[['Monthly','$44','/month','7-day free trial',L.FM,'Start free trial'],['Yearly','$444','/year','Save $111 \u00b7 most popular',L.FY,'Start yearly',1],['Lifetime','$777',' once','Save $222 \u00b7 pay once',L.FL,'Get lifetime']];
+  var C=full?[['Monthly','$55','/month','7-day free trial',L.RM,'Start free trial',0,['Card required, cancel before day 7 and you pay nothing','Cancel any time']],['Yearly','$555','/year','About two months free',L.RY,'Start yearly',1,['About $46 a month','14-day money-back guarantee']],['Lifetime','$999',' once','Pay once, keep it',L.RL,'Get lifetime',0,['No renewals, ever','Every future update and add-on','14-day money-back guarantee']]]
+            :[['Monthly','$44','/month','7-day free trial',L.FM,'Start free trial',0,['Card required, cancel before day 7 and you pay nothing','$44 locked in while you stay subscribed','Cancel any time']],['Yearly','$444','/year','Save $111 \u00b7 most popular',L.FY,'Start yearly',1,['About $37 a month','Founders\u2019 price on every renewal','14-day money-back guarantee']],['Lifetime','$777',' once','Save $222 \u00b7 pay once',L.FL,'Get lifetime',0,['No renewals, ever','Every future update and add-on','14-day money-back guarantee']]];
   return '<div class="striphead"><span class="tag"><b></b>'+tag+'</span><a class="cmp" href="/pricing">Compare plans and what\u2019s included \u2192</a></div>'+
-   '<div class="mini">'+C.map(function(c){return '<div class="m'+(c[6]?' best':'')+'"><h3>'+c[0]+'</h3><div><span class="price">'+c[1]+'</span><span class="per">'+c[2]+'</span></div><p>'+c[3]+'</p><a class="buy" href="'+c[4]+'">'+c[5]+'</a></div>'}).join('')+'</div>';
+   '<div class="mini">'+C.map(function(c){return '<div class="m'+(c[6]?' best':'')+'"><h3>'+c[0]+'</h3><div><span class="price">'+c[1]+'</span><span class="per">'+c[2]+'</span></div><p>'+c[3]+'</p>'+(c[7]?'<ul>'+c[7].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'')+'<a class="buy" href="'+c[4]+'">'+c[5]+'</a></div>'}).join('')+'</div>';
 }
 function homeBuild(root,sp){
   if(document.getElementById('h4pstrip'))return;
   addStyle();
   var st=document.createElement('section');st.id='h4pstrip';st.className='h4p strip';st.innerHTML=stripHtml(sp);
-  var home=document.getElementById('home'),first=home&&home.querySelector('.band');
-  if(first&&first.parentNode)first.parentNode.insertBefore(st,first.nextSibling);else root.insertBefore(st,root.firstChild);
+  var slot=document.getElementById('h4p-slot');   // (12/16) new home page: the cards sit low on the page
+  if(slot){st.className+=' inslot';slot.appendChild(st);}
+  else{var home=document.getElementById('home'),first=home&&home.querySelector('.band');
+  if(first&&first.parentNode)first.parentNode.insertBefore(st,first.nextSibling);else root.insertBefore(st,root.firstChild);}
   var trial=document.getElementById('trial');if(trial)trial.style.display='none';   // the old Request access form
   // links: Request access -> Pricing; Terms -> /terms; add Manage billing
   root.querySelectorAll('a[href="#trial"],a[href="#pricing"]').forEach(function(a){

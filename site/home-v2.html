@@ -1,0 +1,219 @@
+<div id="h4t" class="nh" hidden>
+<style>
+#h4t.nh{--bg:#0B0C0E;--bg2:#101114;--panel:#121317;--line:#1F2126;--soft:#cfd4db;background:var(--bg)}
+#h4t.nh .wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,20px)}
+#h4t.nh .band{padding:clamp(56px,8vw,96px) 0}
+#h4t.nh .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#h4t.nh h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0}
+#h4t.nh .eyebrow{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#8fa8d8;margin:0 0 14px}
+#h4t.nh .lead{font-size:19px;color:var(--soft);max-width:62ch;margin:16px 0 0}
+#h4t.nh .row{margin-top:28px}
+#h4t.nh .btn{min-height:48px;padding:0 22px}
+#h4t.nh .bar{max-width:1440px;padding:12px max(4vw,20px)}
+#h4t.nh nav .btn{min-height:40px;color:#fff;margin-left:8px}
+#h4t.nh .nhero{padding:clamp(56px,8vw,88px) 0 clamp(48px,6vw,72px);text-align:center;background:linear-gradient(180deg,#0f1115 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+#h4t.nh .nhero h1{font-size:clamp(36px,5vw,58px);line-height:1.06;max-width:21ch;margin:0 auto}
+#h4t.nh .nhero .lead{margin:22px auto 0}
+#h4t.nh .nhero .row{justify-content:center}
+#h4t.nh .trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--mute)}
+#h4t.nh .trust span:before{content:"\2713";color:var(--blue);margin-right:7px}
+#h4t.nh .nshot{margin:clamp(36px,5vw,56px) auto 0;max-width:1200px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0a0a;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+#h4t.nh .nshot video,#h4t.nh .media video{display:block;width:100%;height:auto;max-height:none;border-radius:0}
+#h4t.nh .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#h4t.nh .stats>div{padding:30px 32px;border-right:1px solid var(--line)}
+#h4t.nh .stats>div:last-child{border-right:0}
+#h4t.nh .stats b{display:block;font-size:clamp(34px,4vw,44px);line-height:1;letter-spacing:-.02em}
+#h4t.nh .stats p{margin:12px 0 0;color:var(--soft);font-size:15px}
+#h4t.nh .fine{font-size:13px;color:#6f7680;margin-top:14px;max-width:none}
+#h4t.nh .steps,#h4t.nh .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;counter-reset:s}
+#h4t.nh .step,#h4t.nh .card{padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#h4t.nh .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #2d3442;color:var(--blue);font-weight:700;margin-bottom:16px}
+#h4t.nh .step p,#h4t.nh .card p{margin:8px 0 0;color:var(--mute)}
+#h4t.nh .hs{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
+#h4t.nh .hsimg{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#h4t.nh .hsimg img{display:block;width:100%}
+#h4t.nh .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(11,12,14,.75)}
+#h4t.nh .legend{list-style:none;margin:0;padding:0;counter-reset:l}
+#h4t.nh .legend li{position:relative;padding:0 0 22px 48px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+#h4t.nh .legend li:last-child{border-bottom:0;margin-bottom:0}
+#h4t.nh .legend li:before{counter-increment:l;content:counter(l);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+#h4t.nh .legend b{display:block;font-size:17px}
+#h4t.nh .legend span{color:var(--mute)}
+#h4t.nh .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+#h4t.nh .chips span{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--soft);background:var(--panel)}
+#h4t.nh .split{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:56px;align-items:center}
+#h4t.nh .split.flip>div:first-child{order:2}
+#h4t.nh .nticks{list-style:none;margin:24px 0 0;padding:0}
+#h4t.nh .nticks li{padding:0 0 0 30px;margin:0 0 16px;position:relative;color:var(--mute);border:0}
+#h4t.nh .nticks li b{color:var(--ink);font-weight:500}
+#h4t.nh .nticks li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);background:none;border-radius:0}
+#h4t.nh .media{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0a0a}
+#h4t.nh .firms{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#h4t.nh .firms span{padding:6px 12px;border-radius:8px;background:#22242a;font-weight:500;font-size:14px}
+#h4t.nh .final{text-align:center;border:1px solid var(--line);border-radius:18px;padding:64px 24px;background:var(--panel)}
+#h4t.nh .final h2{font-size:clamp(30px,4vw,44px)}
+#h4t.nh .final .lead{margin:16px auto 0}
+#h4t.nh .final .row{justify-content:center}
+#h4t.nh footer.foot-band{background:var(--bg)}
+#h4t.nh .legalbox{margin-top:28px}
+#h4t.nh #h4t-upd{margin:0 0 40px;border:1px solid var(--line)!important;border-radius:14px}
+#h4t.nh details{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0;margin:0}
+@media(max-width:800px){#h4t.nh nav a[href="#huntdom"],#h4t.nh nav a[href="/help"]{display:none!important}}
+@media(max-width:560px){#h4t.nh nav a[href="/pricing"]:not(.btn),#h4t.nh .brand .pf{display:none!important}#h4t.nh .bar{flex-wrap:nowrap}#h4t.nh nav{flex-wrap:nowrap}#h4t.nh nav a{padding:8px 6px;white-space:nowrap;font-size:14px}#h4t.nh nav .btn{padding:0 12px;margin-left:4px}#h4t.nh .bar{gap:10px}#h4t.nh .bar .brand{letter-spacing:.02em;font-size:15px}#h4t.nh .bar .brand svg{width:28px;height:28px}#h4t.nh .stats>div{padding:24px}}
+@media(max-width:860px){#h4t.nh .stats,#h4t.nh .steps,#h4t.nh .cards,#h4t.nh .hs,#h4t.nh .split{grid-template-columns:minmax(0,1fr)}#h4t.nh .stats>div{border-right:0;border-bottom:1px solid var(--line)}#h4t.nh .split.flip>div:first-child{order:0}}
+</style>
+<header class="top"><div class="bar">
+<a class="brand" href="#home" aria-label="Hunt4Trades home">
+<svg width="34" height="34" viewBox="0 0 240 240" aria-hidden="true"><use href="#mark"/></svg>
+<span>HUNT<b>4</b>TRADES</span><span class="pf">HuntFlow</span></a>
+<nav id="nav">
+<a href="#huntdom">HuntDOM</a><a href="#huntcharts">HuntCharts</a><a href="#huntboard">HuntBoard</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a href="/members">Member area</a><a class="btn blue" href="/pricing" style="color:#fff;min-height:40px">Start free trial</a>
+</nav>
+</div></header>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="mark" viewBox="0 0 240 240">
+<circle cx="120" cy="120" r="96" fill="#2A2A2A"/>
+<g fill="#E04556"><rect x="123" y="92" width="60" height="12" rx="2" opacity="1.0"/><rect x="123" y="77" width="66" height="12" rx="2" opacity="0.9"/><rect x="123" y="62" width="52" height="12" rx="2" opacity="0.75"/><rect x="123" y="47" width="44" height="12" rx="2" opacity="0.55"/><rect x="123" y="34" width="16" height="11" rx="2" opacity="0.4"/></g>
+<g fill="#3D7BFF"><rect x="43" y="130" width="74" height="12" rx="2" opacity="1.0"/><rect x="65" y="145" width="52" height="12" rx="2" opacity="0.9"/><rect x="55" y="160" width="62" height="12" rx="2" opacity="0.75"/><rect x="71" y="175" width="46" height="12" rx="2" opacity="0.55"/><rect x="83" y="190" width="34" height="12" rx="2" opacity="0.4"/></g>
+<g fill="#F2F4F8"><rect x="28" y="117" width="184" height="6"/><rect x="117" y="28" width="6" height="184"/><rect x="116" y="6" width="8" height="34"/><rect x="116" y="200" width="8" height="34"/><rect x="6" y="116" width="34" height="8"/><rect x="200" y="116" width="34" height="8"/></g>
+<circle cx="120" cy="120" r="96" fill="none" stroke="#F2F4F8" stroke-width="8"/>
+<circle cx="120" cy="120" r="25" fill="#0E0E0E" stroke="#F2F4F8" stroke-width="4"/>
+<g font-family="Space Grotesk,sans-serif" font-weight="700" text-anchor="middle"><text x="78" y="106" font-size="40" fill="#F2F4F8">H</text><text x="162" y="192" font-size="40" fill="#F2F4F8">T</text><text x="120" y="131" font-size="29" fill="#3D7BFF">4</text></g>
+</symbol></defs></svg>
+<main>
+<section id="home">
+<div class="nhero"><div class="wrap">
+<p class="eyebrow">Order flow for NinjaTrader 8</p>
+<h1>See what's really trading at every price, and act on it in one click.</h1>
+<p class="lead">HuntFlow is a professional DOM, heatmap, footprint and quote board that runs inside the NinjaTrader you already trade on. No second platform. No extra data feed.</p>
+<div class="row"><a class="btn blue" href="/pricing">Start 7-day free trial</a><a class="btn" href="#how">See how it works</a></div>
+<div class="trust"><span>Works with Lucid, Tradeify and TPT</span><span>Uses your NinjaTrader data</span><span>14-day money-back guarantee</span></div>
+<div class="nshot"><video class="clip" data-clip="dom-hero" muted autoplay loop playsinline preload="metadata" aria-label="HuntCharts and HuntDOM on live ES and NQ"></video></div>
+</div></div>
+<div class="band" style="padding-top:64px;padding-bottom:64px"><div class="wrap">
+<div class="stats">
+<div><b>1.7×</b><p>more screen updates at the open than a popular competing DOM on the same feed. The ladder you click shows the market now, not a moment ago.</p></div>
+<div><b>0.01%</b><p>HuntDOM's daily volume vs NinjaTrader's own count, on days with over a million contracts traded.</p></div>
+<div><b>1 platform</b><p>Your DOM, charts and quote board in NinjaTrader 8. Nothing else to install, log into or pay for.</p></div>
+</div>
+<p class="fine">From our own side-by-side tests on live ES. Your results depend on your hardware and connection.</p>
+</div></div>
+<div class="band alt" id="how"><div class="wrap">
+<p class="eyebrow">How it works</p>
+<h2>From install to your first trade in minutes</h2>
+<div class="steps">
+<div class="step"><h3>Install</h3><p>Import one file into NinjaTrader 8 and enter your access code. After that, updates install from inside HuntFlow.</p></div>
+<div class="step"><h3>Set it up your way</h3><p>Pick your columns, colors, hotkeys and risk limits. Save it as a template and use it on every market.</p></div>
+<div class="step"><h3>Trade</h3><p>Read the flow and click to trade from the DOM or the chart, with your stops and limits enforced on every order.</p></div>
+</div>
+</div></div>
+</section>
+<section id="huntflow">
+<div class="band" id="huntdom" style="scroll-margin-top:70px"><div class="wrap">
+<p class="eyebrow">HuntDOM</p>
+<h2>A professional DOM you build yourself</h2>
+<p class="lead">Every column, color, hotkey and button is yours to set. And the ladder shows far more than bids and offers.</p>
+<div class="hs">
+<div class="hsimg"><img src="https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@COMMIT/site/dom-callouts.jpg" alt="HuntDOM on ES with numbered callouts" width="540" height="990" loading="lazy">
+<span class="pin" style="left:17%;top:3.8%">1</span><span class="pin" style="left:10%;top:38%">2</span><span class="pin" style="left:38%;top:48%">3</span><span class="pin" style="left:57%;top:55%">4</span><span class="pin" style="left:91%;top:82%">5</span><span class="pin" style="left:30%;top:91%">6</span>
+</div>
+<ol class="legend">
+<li><b>Levels on the ladder</b><span>The 30-second opening range and key levels print right at their price, so you know where you are without looking away.</span></li>
+<li><b>Volume profiles</b><span>Up to three profiles split by buyers and sellers (day, RTH, rolling or TPO), so you see where business was done next to every price.</span></li>
+<li><b>Pulls and stacks</b><span>Size added or pulled at each price, so you can tell a real wall from one that's about to leave.</span></li>
+<li><b>What traded at the bid and offer</b><span>Recent volume at every price, so you see who is actually hitting, not just who is showing.</span></li>
+<li><b>Tape speed dial</b><span>How fast the tape is moving compared with normal, so you know when the market is waking up.</span></li>
+<li><b>One-click orders</b><span>Brackets, quick stop, break-even, reverse and flatten, so you manage the trade without fumbling.</span></li>
+</ol>
+</div>
+<div class="chips"><span>Templates: colors, layout or everything</span><span>Color schemes you save and share</span><span>Simple DOM when you want it clean</span><span>Your own hotkeys and mouse buttons</span><span>Watch the mini, trade the micro</span></div>
+</div></div>
+<div class="band alt" id="huntcharts" style="scroll-margin-top:70px"><div class="wrap split flip">
+<div class="media"><video class="clip" data-clip="heatmap" muted autoplay loop playsinline preload="metadata" aria-label="HuntCharts heatmap on ES"></video></div>
+<div>
+<p class="eyebrow">HuntCharts</p>
+<h2>Heatmap, footprint and candles in one window</h2>
+<ul class="nticks">
+<li><b>Heatmap with trade bubbles:</b> see where size was resting and whether it got hit or pulled.</li>
+<li><b>Footprint:</b> delta and volume, split, or bids and offers, so you see who won each price inside the bar.</li>
+<li><b>Candles from seconds to monthly,</b> with volume profiles and anchored VWAP.</li>
+<li><b>Trade from the chart</b> with the same stops and risk limits as the DOM.</li>
+</ul>
+</div>
+</div></div>
+<div class="band" id="huntboard" style="scroll-margin-top:70px"><div class="wrap split">
+<div>
+<p class="eyebrow">HuntBoard</p>
+<h2>Every market you follow on one board</h2>
+<ul class="nticks">
+<li><b>Day, week, month, quarter and year ranges</b> for ES, NQ, RTY, bonds, crude and metals, so you know where each market sits before you trade it.</li>
+<li><b>Tape speed for every market,</b> so you can spot the one that's moving.</li>
+</ul>
+</div>
+<div class="media"><video class="clip" data-clip="scan" muted autoplay loop playsinline preload="metadata" aria-label="HuntBoard quote board"></video></div>
+</div></div>
+<div class="band alt"><div class="wrap">
+<p class="eyebrow">Orders and risk</p>
+<h2>Risk rules that hold when you're in a trade</h2>
+<div class="cards">
+<div class="card"><h3>Know the risk first</h3><p>Hover or drag a stop and see its dollar risk before you let go.</p></div>
+<div class="card"><h3>Stops that keep up</h3><p>Stops resize when you scale in or out, and position limits per market hold on every order.</p></div>
+<div class="card"><h3>LOCK when you're done</h3><p>One click blocks every order until you unlock it, on the DOM and the charts.</p></div>
+</div>
+</div></div>
+<div class="band" id="ninjatrader"><div class="wrap">
+<p class="eyebrow">Works with your setup</p>
+<h2>Your platform, your data, your accounts</h2>
+<div class="cards">
+<div class="card"><h3>NinjaTrader 8</h3><p>Runs inside the NinjaTrader 8 desktop platform on Windows. Mac works through Parallels. <a href="https://ninjatrader.com/" id="aff" target="_blank" rel="noopener">Get NinjaTrader</a></p></div>
+<div class="card"><h3>Your data</h3><p>Uses the market data from your NinjaTrader connection. Level 2 powers the DOM depth and the heatmap. No extra feed to buy.</p></div>
+<div class="card"><h3>Your accounts</h3><p>Live, Sim and prop accounts that connect through NinjaTrader, including:</p><div class="firms"><span>Lucid</span><span>Tradeify</span><span>TPT</span></div></div>
+</div>
+<p class="fine">Requirements: NinjaTrader 8.1 or later on Windows · Level 2 data for depth and the heatmap · a modern graphics card recommended for the heatmap.</p>
+</div></div>
+</section>
+<section class="band alt" id="pricing"><div class="wrap"><div id="h4p-slot"></div></div></section>
+<section class="band"><div class="wrap">
+<div class="final">
+<h2>Trade with the full picture.</h2>
+<p class="lead">Start your 7-day free trial and set HuntFlow up on your own NinjaTrader today.</p>
+<div class="row"><a class="btn blue" href="/pricing">Start 7-day free trial</a><a class="btn" href="/pricing">See plans</a></div>
+</div>
+</div></section>
+</main>
+<footer class="foot-band"><div class="band" style="padding-top:48px;padding-bottom:48px"><div class="wrap">
+<div class="foot">
+<div><a class="brand" href="#home" style="color:var(--ink)"><svg width="28" height="28" viewBox="0 0 240 240" aria-hidden="true"><use href="#mark"/></svg><span>HUNT<b>4</b>TRADES</span></a>
+<p class="mute" style="margin-top:10px">HuntFlow is an add-on for the NinjaTrader 8 platform. NinjaTrader® is a registered trademark of NinjaTrader Group, LLC. Hunt4Trades is an independent vendor and not a broker.</p></div>
+<div><a href="/pricing">Pricing</a><a href="/members">Member area</a><a href="/help">Help</a><a href="/partners">Partners</a></div>
+<div><a href="#risk">Risk disclosure</a><a href="#terms">Terms of use</a><a href="#privacy">Privacy</a></div>
+</div>
+<div class="legalbox">
+<details id="risk"><summary>Risk disclosure</summary><div class="legal">
+<p>Futures trading involves substantial risk of loss and is not suitable for all investors. Past performance is not necessarily indicative of future results.</p>
+<p>HuntFlow is software for viewing market data and placing orders. It does not provide trading advice, signals or recommendations. You are responsible for every trade you place.</p>
+</div></details><details id="terms"><summary>Terms of use and license</summary><div class="legal">
+<h3>License</h3><p>Hunt4Trades LLC grants you a personal, non-transferable license to use HuntFlow on your own computers under your access code or NinjaTrader license. Sharing, reselling, decompiling or reverse-engineering the software is not allowed.</p>
+<h3>No advice</h3><p>HuntFlow is a charting and order-entry tool. Nothing in the software, videos or this site is investment advice.</p>
+<h3>Your responsibility</h3><p>Test on a simulated account first. Software, data feeds, connections and computers can fail. If something looks wrong, flatten your position through NinjaTrader.</p>
+<h3>Limitation of liability</h3><p>To the extent the law allows, Hunt4Trades LLC is not liable for trading losses or lost profits from using HuntFlow.</p>
+<h3>Updates and access</h3><p>We may update the software and these terms. Access may end if these terms are broken or a subscription lapses.</p>
+<h3>Refunds</h3><p>Questions about a purchase or a refund: email hunter@hunt4trades.com.</p>
+</div></details><details id="privacy"><summary>Privacy</summary><div class="legal">
+<p>We collect the information you give us to provide access and support: your name, email and access code. When NinjaTrader starts, HuntFlow sends the name tied to your access code, your display name, the HuntFlow build and a scrambled computer ID, so access codes and versions can be managed. When you send a support request with Include diagnostics ticked, the app also sends log files from your HuntFlow folder so we can find the problem. No account numbers, balances, orders or passwords are sent. Payments are processed by our payment provider; we never see your full card number. We do not sell your information. Email hunter@hunt4trades.com to see or delete what we hold.</p>
+</div></details>
+</div>
+<p class="risk">Futures trading involves substantial risk of loss and is not suitable for all investors. Past performance is not necessarily indicative of future results. © 2026 Hunt4Trades LLC. All rights reserved.</p>
+</div></div></footer>
+<script>
+{
+const root=document.getElementById('h4t');
+const onHome=['/','/home','/home/'].includes(location.pathname);
+if(onHome){root.hidden=false;document.body.classList.add('h4t-home');document.body.appendChild(root)}else{root.remove()}
+const CLIPS={"dom-hero":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/full-layout.mp4","heatmap":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/heatmap-open.mp4","scan":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntboard.mp4"};
+document.querySelectorAll('#h4t video.clip').forEach(v=>{const s=CLIPS[v.dataset.clip];const box=v.closest('figure')||v;if(s){v.src=s}else{box.style.display='none'}});
+const openHash=()=>{const d=document.querySelector('details'+location.hash);if(d&&location.hash.length>1){d.open=true}};
+window.addEventListener('hashchange',openHash);openHash();
+}
+</script>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@SITEJS/site/h4t-site.js"></script>

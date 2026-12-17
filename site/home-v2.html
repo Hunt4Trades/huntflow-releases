@@ -56,6 +56,9 @@
 #h4t.nh .nticks li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);background:none;border-radius:0}
 #h4t.nh .media{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0a0a}
 #h4t.nh .cbox{position:relative}
+#h4t.nh .risk2{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px;margin-top:40px;align-items:start}
+#h4t.nh .risk2 .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:860px){#h4t.nh .risk2,#h4t.nh .risk2 .stack{grid-template-columns:minmax(0,1fr)}}
 #h4t.nh .legend.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:32px}
 #h4t.nh .legend.grid3 li{margin:0;padding-bottom:0;border:0}
 @media(max-width:860px){#h4t.nh .legend.grid3{grid-template-columns:minmax(0,1fr)}}
@@ -167,10 +170,14 @@
 <div class="band alt"><div class="wrap">
 <p class="eyebrow">Orders and risk</p>
 <h2>Risk rules that hold when you're in a trade</h2>
-<div class="cards">
+<div class="risk2">
+<div class="media"><video class="clip" data-clip="brackets" muted autoplay loop playsinline preload="metadata" aria-label="A sim trade on HuntDOM with its stop and targets on the ladder"></video></div>
+<div class="stack">
+<div class="card"><h3>Brackets on the ladder</h3><p>Your stop and targets sit right on the ladder with their distance in ticks, so you see the whole trade at a glance.</p></div>
 <div class="card"><h3>Know the risk first</h3><p>Hover or drag a stop and see its dollar risk before you let go.</p></div>
 <div class="card"><h3>Stops that keep up</h3><p>Stops resize when you scale in or out, and position limits per market hold on every order.</p></div>
 <div class="card"><h3>LOCK when you're done</h3><p>One click blocks every order until you unlock it, on the DOM and the charts.</p></div>
+</div>
 </div>
 </div></div>
 <div class="band" id="ninjatrader"><div class="wrap">
@@ -222,7 +229,7 @@
 const root=document.getElementById('h4t');
 const onHome=['/','/home','/home/'].includes(location.pathname);
 if(onHome){root.hidden=false;document.body.classList.add('h4t-home');document.body.appendChild(root)}else{root.remove()}
-const CLIPS={"dom-hero":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/full-layout.mp4","dom":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntdom-open.mp4","heatmap":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/heatmap-open.mp4","footprint":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/footprint-dom.mp4","candles":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/candles.mp4","scan":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntboard.mp4"};
+const CLIPS={"dom-hero":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/full-layout.mp4","dom":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntdom-open.mp4","heatmap":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/heatmap-open.mp4","footprint":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/footprint-dom.mp4","candles":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/candles.mp4","brackets":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@CLIPS/site/dom-brackets.mp4","scan":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntboard.mp4"};
 document.querySelectorAll('#h4t video.clip').forEach(v=>{const s=CLIPS[v.dataset.clip];const box=v.closest('figure')||v;if(s){v.src=s}else{box.style.display='none'}});
 const openHash=()=>{const d=document.querySelector('details'+location.hash);if(d&&location.hash.length>1){d.open=true}};
 window.addEventListener('hashchange',openHash);openHash();

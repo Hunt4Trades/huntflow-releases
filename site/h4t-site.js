@@ -50,6 +50,12 @@ var CSS=`
 .h4p details p{color:#c3c9d2;margin:10px 0 0}
 .h4p .fine{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px;text-align:center}
 .h4p :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.h4p.strip{padding:26px 16px 6px}
+.h4p .stripin{max-width:1120px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.h4p .stripin .sl{font:600 21px "Space Grotesk",system-ui,sans-serif;margin:12px 0 4px;color:var(--ink)}
+.h4p .stripin .sl b{color:#fff;font-weight:700}
+.h4p .stripin .ss{margin:0;color:var(--mute);font-size:14.5px}
+.h4p .stripin .cta{display:inline-block;background:var(--blue);color:#fff!important;text-decoration:none!important;font-weight:600;border-radius:12px;padding:14px 28px;white-space:nowrap}
 @media(max-width:860px){.h4p .plans{grid-template-columns:minmax(0,1fr);max-width:520px}.h4p .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.h4p .grid{grid-template-columns:minmax(0,1fr)}}
 body.h4t-page{margin:0;background:#0E0E0E}
@@ -100,15 +106,13 @@ function faq(price){return '<section class="faq"><h2>Before you buy</h2>'+
 
 /* ---------- home: pricing replaces Request access ---------- */
 function home(){
-  var root=document.getElementById('h4t');if(!root||document.getElementById('pricing')||root.getAttribute('data-h4p'))return;
+  var root=document.getElementById('h4t');if(!root||document.getElementById('h4pstrip')||root.getAttribute('data-h4p'))return;
   root.setAttribute('data-h4p','1');
   // (12/16) founders' prices last until the 33 founders' spots are taken (yearly + lifetime from every link, see the member service /spots)
   var go=function(sp){root.removeAttribute('data-h4p');homeBuild(root,sp||{taken:0,left:33,show:false,full:false})};
   fetch(L.API+'/spots').then(function(r){return r.json()}).then(go,function(){go(null)});
 }
-function homeBuild(root,sp){
-  if(document.getElementById('pricing'))return;
-  addStyle();
+function pricingSection(sp){
   var full=!!sp.full;
   var P=full?[
    {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',now:55,per:'/month',f:['Everything in HuntFlow','7-day free trial','All updates while subscribed','Cancel any time'],cta:'Start 7-day free trial',url:L.RM,note:'Free for 7 days, then $55/month. Cancel before day 7 and you won\u2019t be charged.'},
@@ -123,12 +127,27 @@ function homeBuild(root,sp){
    '<h2>Trade the open with <span>HuntFlow</span></h2><p>The DOM, heatmap, footprint and quote board, all inside the NinjaTrader 8 you already use.'+(full?'':' Join early, lock in the founders\u2019 price.')+'</p></div>'+
    '<section class="plans">'+plansHtml(P)+'</section>'+INCL+
    faq(full?'':'<details><summary>What\u2019s the founders\u2019 price?</summary><p>Join during early access and you pay $44 a month, $444 a year or $777 lifetime instead of the regular $55, $555 or $999. Founders\u2019 prices last until 33 founders\u2019 spots are taken (yearly and lifetime plans take a spot). Monthly and yearly founders keep their price for as long as they stay subscribed.</p></details>');
-  var trial=document.getElementById('trial');
-  if(trial){trial.parentNode.replaceChild(sec,trial);}else{root.appendChild(sec);}
+  return sec;
+}
+/* (Hunter 12/16 19:13) the full pricing lives on its own page, /pricing; the home page gets a short strip right under the first (full layout) video */
+function stripHtml(sp){
+  var full=!!sp.full,tag=full?'Now available':'Early access \u00b7 '+(sp.show?(sp.left+' of 33 founders\u2019 spots left'):'Limited to 33 founders\u2019 spots');
+  return '<div class="stripin"><div><span class="tag"><b></b>'+tag+'</span>'+
+   '<p class="sl">'+(full?'HuntFlow: <b>$55</b>/month \u00b7 <b>$555</b>/year \u00b7 <b>$999</b> lifetime':'Founders\u2019 price: <b>$44</b>/month \u00b7 <b>$444</b>/year \u00b7 <b>$777</b> lifetime')+'</p>'+
+   '<p class="ss">7-day free trial on monthly. Every plan includes everything in HuntFlow.</p></div>'+
+   '<a class="cta" href="/pricing">See plans</a></div>';
+}
+function homeBuild(root,sp){
+  if(document.getElementById('h4pstrip'))return;
+  addStyle();
+  var st=document.createElement('section');st.id='h4pstrip';st.className='h4p strip';st.innerHTML=stripHtml(sp);
+  var home=document.getElementById('home'),first=home&&home.querySelector('.band');
+  if(first&&first.parentNode)first.parentNode.insertBefore(st,first.nextSibling);else root.insertBefore(st,root.firstChild);
+  var trial=document.getElementById('trial');if(trial)trial.style.display='none';   // the old Request access form
   // links: Request access -> Pricing; Terms -> /terms; add Manage billing
-  root.querySelectorAll('a[href="#trial"]').forEach(function(a){
+  root.querySelectorAll('a[href="#trial"],a[href="#pricing"]').forEach(function(a){
     var t=a.textContent.trim();
-    a.setAttribute('href','#pricing');
+    a.setAttribute('href','/pricing');
     if(/^Request access$/i.test(t))a.textContent='Get HuntFlow';
     else if(/Request HuntFlow access/i.test(t))a.textContent='Get HuntFlow';
   });
@@ -143,7 +162,7 @@ function page(html,title){
   if(document.getElementById('h4tpage'))return;
   addStyle();document.body.classList.add('h4t-page');
   var d=document.createElement('div');d.id='h4tpage';
-  d.innerHTML='<header class="top"><a class="home" href="/">'+MARK+'<span>HUNT<span style="color:#3D7BFF">4</span>TRADES</span></a><nav>'+(HOME_PRICING&&!noPay()?'<a href="/#pricing">Pricing</a>':'')+'<a href="/help">Help</a><a href="/members">Member area</a></nav></header>'+html;
+  d.innerHTML='<header class="top"><a class="home" href="/">'+MARK+'<span>HUNT<span style="color:#3D7BFF">4</span>TRADES</span></a><nav>'+(HOME_PRICING&&!noPay()?'<a href="/pricing">Pricing</a>':'')+'<a href="/help">Help</a><a href="/members">Member area</a></nav></header>'+html;
   document.body.insertBefore(d,document.body.firstChild);
   if(title)document.title=title;
   if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();}
@@ -337,7 +356,7 @@ function members(){
 function homeAlways(){
   var nav=document.querySelector('.bar nav');
   // (12/16) keep the top menu on one line with "Member area": tablets drop Video / NinjaTrader, phones also About / HuntFlow (all still on the page)
-  if(nav&&!document.getElementById('h4t-navfit')){var nf=document.createElement('style');nf.id='h4t-navfit';nf.textContent='.bar nav a[href="#video"],.bar nav a[href="#ninjatrader"]{display:none!important}@media(max-width:800px){.bar nav a[href="#huntcharts"],.bar nav a[href="#huntboard"]{display:none!important}}@media(max-width:480px){.bar nav a[href="#about"],.bar nav a[href="#huntdom"]{display:none!important}}';document.head.appendChild(nf)}
+  if(nav&&!document.getElementById('h4t-navfit')){var nf=document.createElement('style');nf.id='h4t-navfit';nf.textContent='.bar nav a[href="#video"],.bar nav a[href="#ninjatrader"]{display:none!important}@media(min-width:900px){#h4t .bar{max-width:1480px;flex-wrap:nowrap;justify-content:space-between}#h4t .bar nav{flex-wrap:nowrap;margin-left:auto}#h4t .bar nav a{white-space:nowrap;padding:10px 9px}}@media(max-width:800px){.bar nav a[href="#huntcharts"],.bar nav a[href="#huntboard"]{display:none!important}}@media(max-width:480px){.bar nav a[href="#about"],.bar nav a[href="#huntdom"]{display:none!important}}';document.head.appendChild(nf)}
   if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Member area';a.title='Your code, download and billing';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
   var ft=document.querySelector('.foot');
   if(ft&&!ft.querySelector('a[href="/members"]')){var f=document.createElement('a');f.href='/members';f.textContent='Member area';var hl=ft.querySelector('a[href="/help"]');(hl&&hl.parentNode===ft?ft:ft).insertBefore(f,hl?hl.nextSibling:null)}
@@ -384,12 +403,19 @@ function partners(){
     .then(function(x){return x.json()}).then(function(j){r.textContent=j.ok?'Thanks! I\u2019ll get back to you by email.':(j.error||'Couldn\u2019t send. Try again.')}).catch(function(){r.textContent='Couldn\u2019t send. Try again.'})};
 }
 
+function pricingPage(){
+  if(document.getElementById('h4tpage'))return;
+  page('<div id="pp"><p style="text-align:center;color:#9aa2ad;padding:60px 0">Loading\u2026</p></div>','HuntFlow pricing | Hunt4Trades');
+  var go=function(sp){var pp=document.getElementById('pp');if(!pp)return;pp.innerHTML='';pp.appendChild(pricingSection(sp||{taken:0,left:33,show:false,full:false}))};
+  fetch(L.API+'/spots').then(function(r){return r.json()}).then(go,function(){go(null)});
+}
 function start(){
   var p=location.pathname.replace(/\/+$/,'')||'/';
   if(p==='/')homeAlways();
   if(p==='/'&&HOME_PRICING&&!noPay())home();
   else if(p==='/terms')terms();
   else if(p==='/paxgroup')pax();
+  else if(p==='/pricing')pricingPage();
   else if(p==='/members')members();
   else if(p==='/partners')partners();
 }

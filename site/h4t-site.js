@@ -50,12 +50,17 @@ var CSS=`
 .h4p details p{color:#c3c9d2;margin:10px 0 0}
 .h4p .fine{max-width:1120px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px;text-align:center}
 .h4p :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.h4p.strip{padding:26px 16px 6px}
-.h4p .stripin{max-width:1120px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
-.h4p .stripin .sl{font:600 21px "Space Grotesk",system-ui,sans-serif;margin:12px 0 4px;color:var(--ink)}
-.h4p .stripin .sl b{color:#fff;font-weight:700}
-.h4p .stripin .ss{margin:0;color:var(--mute);font-size:14.5px}
-.h4p .stripin .cta{display:inline-block;background:var(--blue);color:#fff!important;text-decoration:none!important;font-weight:600;border-radius:12px;padding:14px 28px;white-space:nowrap}
+.h4p.strip{padding:26px 16px 6px;max-width:1120px;margin:0 auto}
+.h4p .striphead{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin-bottom:14px}
+.h4p .striphead .cmp{color:#8fb0ff;text-decoration:none;font-size:15px}
+.h4p .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.h4p .mini .m{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
+.h4p .mini .m.best{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.h4p .mini h3{margin:0 0 6px;font-size:18px}
+.h4p .mini .price{font-size:34px;font-weight:700}
+.h4p .mini p{margin:4px 0 14px;color:var(--mute);font-size:14px}
+.h4p .mini .buy{margin-top:auto;padding:11px;min-height:0}
+@media(max-width:700px){.h4p .mini{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.h4p .plans{grid-template-columns:minmax(0,1fr);max-width:520px}.h4p .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.h4p .grid{grid-template-columns:minmax(0,1fr)}}
 body.h4t-page{margin:0;background:#0E0E0E}
@@ -91,6 +96,8 @@ function plansHtml(P){
   (p.save?'<span class="save">'+p.save+'</span>':'')+'<ul>'+p.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
   '<a class="buy" href="'+p.url+'">'+p.cta+'</a>'+(p.note?'<div class="note">'+p.note+'</div>':'')+'</div>'}).join('');
 }
+// (Hunter 12/16) list what's included instead of 'Everything in HuntFlow'
+var INC=['HuntDOM ladder: bids and offers, recent volume, pulls and stacks','Heatmap of resting liquidity with trade bubbles','Footprint and candle charts with volume profiles and VWAP','HuntBoard: every market on one quote board','Click-to-trade with brackets, hotkeys and risk guard','30-second opening range levels on the DOM and charts'];
 var INCL='<section class="inc"><h2>Every plan includes everything</h2><div class="grid">'+
  '<div><h3>HuntDOM</h3><p>The ladder: bids and offers, pulls and stacks, profiles, tape speed dial, brackets and risk guard.</p></div>'+
  '<div><h3>HuntCharts</h3><p>Heatmap, footprint and candles in tabs, with VWAP, profiles and chart trading.</p></div>'+
@@ -115,27 +122,27 @@ function home(){
 function pricingSection(sp){
   var full=!!sp.full;
   var P=full?[
-   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',now:55,per:'/month',f:['Everything in HuntFlow','7-day free trial','All updates while subscribed','Cancel any time'],cta:'Start 7-day free trial',url:L.RM,note:'Free for 7 days, then $55/month. Cancel before day 7 and you won\u2019t be charged.'},
-   {t:'Yearly',s:'About two months free compared with monthly.',now:555,per:'/year',f:['Everything in HuntFlow','14-day money-back guarantee','All updates while subscribed','Best price per month (about $46)'],cta:'Start yearly',url:L.RY,best:true},
-   {t:'Lifetime',s:'Pay once, keep it.',now:999,per:' once',f:['Everything in HuntFlow','14-day money-back guarantee','Every future update','No renewals'],cta:'Get lifetime',url:L.RL}]:[
-   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',was:55,now:44,per:'/month',save:'Founders\u2019 price: $44/month for as long as you stay',f:['Everything in HuntFlow','7-day free trial','All updates while subscribed','Cancel any time'],cta:'Start 7-day free trial',url:L.FM,note:'Free for 7 days, then $44/month. Cancel before day 7 and you won\u2019t be charged.'},
-   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:444,per:'/year',save:'Save $111 \u00b7 founders\u2019 price kept on renewal',f:['Everything in HuntFlow','14-day money-back guarantee','All updates while subscribed','Best price per month (about $37)'],cta:'Start yearly',url:L.FY,best:true},
-   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222 \u00b7 founders\u2019 price',f:['Everything in HuntFlow','14-day money-back guarantee','Every future update','No renewals'],cta:'Get lifetime',url:L.FL}];
+   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',now:55,per:'/month',f:INC,cta:'Start 7-day free trial',url:L.RM,note:'Free for 7 days, then $55/month. Cancel before day 7 and you won\u2019t be charged.'},
+   {t:'Yearly',s:'About two months free compared with monthly.',now:555,per:'/year',f:INC,cta:'Start yearly',url:L.RY,best:true},
+   {t:'Lifetime',s:'Pay once, keep it.',now:999,per:' once',f:INC,cta:'Get lifetime',url:L.RL}]:[
+   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',was:55,now:44,per:'/month',save:'Founders\u2019 price: $44/month for as long as you stay',f:INC,cta:'Start 7-day free trial',url:L.FM,note:'Free for 7 days, then $44/month. Cancel before day 7 and you won\u2019t be charged.'},
+   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:444,per:'/year',save:'Save $111 \u00b7 founders\u2019 price kept on renewal',f:INC,cta:'Start yearly',url:L.FY,best:true},
+   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222 \u00b7 founders\u2019 price',f:INC,cta:'Get lifetime',url:L.FL}];
   var spotsTxt=full?'Regular pricing':sp.show?(sp.left+' of 33 founders\u2019 spots left'):'Limited to 33 founders\u2019 spots';
   var sec=document.createElement('section');sec.id='pricing';sec.className='h4p';
   sec.innerHTML='<div class="sale"><span class="tag"><b></b>'+(full?'Now available':'Early access \u00b7 '+spotsTxt)+'</span>'+
    '<h2>Trade the open with <span>HuntFlow</span></h2><p>The DOM, heatmap, footprint and quote board, all inside the NinjaTrader 8 you already use.'+(full?'':' Join early, lock in the founders\u2019 price.')+'</p></div>'+
-   '<section class="plans">'+plansHtml(P)+'</section>'+INCL+
+   '<section class="plans">'+plansHtml(P)+'</section>'+
    faq(full?'':'<details><summary>What\u2019s the founders\u2019 price?</summary><p>Join during early access and you pay $44 a month, $444 a year or $777 lifetime instead of the regular $55, $555 or $999. Founders\u2019 prices last until 33 founders\u2019 spots are taken (yearly and lifetime plans take a spot). Monthly and yearly founders keep their price for as long as they stay subscribed.</p></details>');
   return sec;
 }
 /* (Hunter 12/16 19:13) the full pricing lives on its own page, /pricing; the home page gets a short strip right under the first (full layout) video */
 function stripHtml(sp){
   var full=!!sp.full,tag=full?'Now available':'Early access \u00b7 '+(sp.show?(sp.left+' of 33 founders\u2019 spots left'):'Limited to 33 founders\u2019 spots');
-  return '<div class="stripin"><div><span class="tag"><b></b>'+tag+'</span>'+
-   '<p class="sl">'+(full?'HuntFlow: <b>$55</b>/month \u00b7 <b>$555</b>/year \u00b7 <b>$999</b> lifetime':'Founders\u2019 price: <b>$44</b>/month \u00b7 <b>$444</b>/year \u00b7 <b>$777</b> lifetime')+'</p>'+
-   '<p class="ss">7-day free trial on monthly. Every plan includes everything in HuntFlow.</p></div>'+
-   '<a class="cta" href="/pricing">See plans</a></div>';
+  var C=full?[['Monthly','$55','/month','7-day free trial',L.RM,'Start free trial'],['Yearly','$555','/year','About two months free',L.RY,'Start yearly',1],['Lifetime','$999',' once','Pay once, keep it',L.RL,'Get lifetime']]
+            :[['Monthly','$44','/month','7-day free trial',L.FM,'Start free trial'],['Yearly','$444','/year','Save $111 \u00b7 most popular',L.FY,'Start yearly',1],['Lifetime','$777',' once','Save $222 \u00b7 pay once',L.FL,'Get lifetime']];
+  return '<div class="striphead"><span class="tag"><b></b>'+tag+'</span><a class="cmp" href="/pricing">Compare plans and what\u2019s included \u2192</a></div>'+
+   '<div class="mini">'+C.map(function(c){return '<div class="m'+(c[6]?' best':'')+'"><h3>'+c[0]+'</h3><div><span class="price">'+c[1]+'</span><span class="per">'+c[2]+'</span></div><p>'+c[3]+'</p><a class="buy" href="'+c[4]+'">'+c[5]+'</a></div>'}).join('')+'</div>';
 }
 function homeBuild(root,sp){
   if(document.getElementById('h4pstrip'))return;
@@ -171,11 +178,11 @@ function terms(){page('<main class="h4p doc">'+"\n<h1>Terms, billing and refunds
 function pax(){
   var m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.appendChild(m);
   var P=[
-   {t:'Monthly',s:'Free for 14 days. Card required, cancel anytime.',was:55,now:33,per:'/month',save:'Room price: $33/month for as long as you stay',f:['Everything in HuntFlow + the Pax room edition','14-day free trial','All updates while subscribed','Cancel any time'],cta:'Start 14-day free trial',url:L.PM,note:'Free for 14 days, then $33/month. Cancel before day 14 and you won\u2019t be charged.'},
-   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:333,per:'/year',save:'Save $222 \u00b7 room price kept on renewal',f:['Everything in HuntFlow + the Pax room edition','14-day money-back guarantee','All updates while subscribed','Best price per month (about $28)'],cta:'Start yearly',url:L.PY,best:true},
-   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222',f:['Everything in HuntFlow + the Pax room edition','14-day money-back guarantee','Every future update','No renewals'],cta:'Get lifetime',url:L.PL}];
+   {t:'Monthly',s:'Free for 14 days. Card required, cancel anytime.',was:55,now:33,per:'/month',save:'Room price: $33/month for as long as you stay',f:['Pax room edition'].concat(INC),cta:'Start 14-day free trial',url:L.PM,note:'Free for 14 days, then $33/month. Cancel before day 14 and you won\u2019t be charged.'},
+   {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:333,per:'/year',save:'Save $222 \u00b7 room price kept on renewal',f:['Pax room edition'].concat(INC),cta:'Start yearly',url:L.PY,best:true},
+   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222',f:['Pax room edition'].concat(INC),cta:'Get lifetime',url:L.PL}];
   page('<div class="h4p"><div class="sale"><span class="tag"><b></b>Pax room members</span><h2>HuntFlow for the <span>Pax room</span></h2><p>Your room price, kept for as long as you stay subscribed. Includes the Pax room edition of HuntFlow.</p></div>'+
-   '<section class="plans">'+plansHtml(P)+'</section>'+INCL+
+   '<section class="plans">'+plansHtml(P)+'</section>'+
    faq('<details><summary>What\u2019s the room price?</summary><p>Pax room members pay $33 a month, $333 a year or $777 lifetime instead of the regular $55, $555 or $999. Monthly and yearly keep that price for as long as you stay subscribed. Please keep this page within the room.</p></details>')+'</div>','HuntFlow for the Pax room');
 }
 

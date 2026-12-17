@@ -337,7 +337,7 @@ function members(){
 function homeAlways(){
   var nav=document.querySelector('.bar nav');
   // (12/16) keep the top menu on one line with "Member area": tablets drop Video / NinjaTrader, phones also About / HuntFlow (all still on the page)
-  if(nav&&!document.getElementById('h4t-navfit')){var nf=document.createElement('style');nf.id='h4t-navfit';nf.textContent='@media(max-width:800px){.bar nav a[href="#ninjatrader"],.bar nav a[href="#video"]{display:none!important}}@media(max-width:480px){.bar nav a[href="#about"],.bar nav a[href="#huntflow"]{display:none!important}}';document.head.appendChild(nf)}
+  if(nav&&!document.getElementById('h4t-navfit')){var nf=document.createElement('style');nf.id='h4t-navfit';nf.textContent='.bar nav a[href="#video"]{display:none!important}@media(max-width:800px){.bar nav a[href="#ninjatrader"]{display:none!important}}@media(max-width:480px){.bar nav a[href="#about"],.bar nav a[href="#huntflow"]{display:none!important}}';document.head.appendChild(nf)}
   if(nav&&!nav.querySelector('a[href="/members"]')){var a=document.createElement('a');a.href='/members';a.textContent='Member area';a.title='Your code, download and billing';var ra=[].filter.call(nav.querySelectorAll('a'),function(x){return /Request access|Pricing/i.test(x.textContent)})[0];nav.insertBefore(a,ra||null)}
   var ft=document.querySelector('.foot');
   if(ft&&!ft.querySelector('a[href="/members"]')){var f=document.createElement('a');f.href='/members';f.textContent='Member area';var hl=ft.querySelector('a[href="/help"]');(hl&&hl.parentNode===ft?ft:ft).insertBefore(f,hl?hl.nextSibling:null)}

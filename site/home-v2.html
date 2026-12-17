@@ -29,9 +29,10 @@
 #h4t.nh .step,#h4t.nh .card{padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 #h4t.nh .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #2d3442;color:var(--blue);font-weight:700;margin-bottom:16px}
 #h4t.nh .step p,#h4t.nh .card p{margin:8px 0 0;color:var(--mute)}
-#h4t.nh .hs{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
+#h4t.nh .hs{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
 #h4t.nh .hsimg{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-#h4t.nh .hsimg img{display:block;width:100%}
+#h4t.nh .hsimg{aspect-ratio:540/990;background:#0a0a0a}
+#h4t.nh .hsimg video{position:absolute;left:0;top:-88.89%;width:200%;max-width:none;max-height:none;height:auto;border-radius:0;margin:0}
 #h4t.nh .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(11,12,14,.75)}
 #h4t.nh .legend{list-style:none;margin:0;padding:0;counter-reset:l}
 #h4t.nh .legend li{position:relative;padding:0 0 22px 48px;margin:0 0 22px;border-bottom:1px solid var(--line)}
@@ -48,6 +49,12 @@
 #h4t.nh .nticks li b{color:var(--ink);font-weight:500}
 #h4t.nh .nticks li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);background:none;border-radius:0}
 #h4t.nh .media{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0a0a}
+#h4t.nh .tabs{display:inline-flex;gap:4px;padding:4px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#h4t.nh .tabs button{font:600 14px "Space Grotesk",system-ui,sans-serif;color:var(--mute);background:none;border:0;border-radius:7px;padding:8px 14px;cursor:pointer;min-height:36px}
+#h4t.nh .tabs button.on{background:#22242a;color:var(--ink)}
+#h4t.nh .split.board{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+#h4t.nh .split.board .media{max-width:440px;justify-self:end}
+#h4t.nh .split.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 #h4t.nh .firms{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 #h4t.nh .firms span{padding:6px 12px;border-radius:8px;background:#22242a;font-weight:500;font-size:14px}
 #h4t.nh .final{text-align:center;border:1px solid var(--line);border-radius:18px;padding:64px 24px;background:var(--panel)}
@@ -113,7 +120,7 @@
 <h2>A professional DOM you build yourself</h2>
 <p class="lead">Every column, color, hotkey and button is yours to set. And the ladder shows far more than bids and offers.</p>
 <div class="hs">
-<div class="hsimg"><img src="https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@COMMIT/site/dom-callouts.jpg" alt="HuntDOM on ES with numbered callouts" width="540" height="990" loading="lazy">
+<div class="hsimg"><video class="clip" data-clip="dom" muted autoplay loop playsinline preload="metadata" aria-label="HuntDOM on ES with numbered callouts"></video>
 <span class="pin" style="left:17%;top:3.8%">1</span><span class="pin" style="left:10%;top:38%">2</span><span class="pin" style="left:38%;top:48%">3</span><span class="pin" style="left:57%;top:55%">4</span><span class="pin" style="left:91%;top:82%">5</span><span class="pin" style="left:30%;top:91%">6</span>
 </div>
 <ol class="legend">
@@ -128,7 +135,7 @@
 <div class="chips"><span>Templates: colors, layout or everything</span><span>Color schemes you save and share</span><span>Simple DOM when you want it clean</span><span>Your own hotkeys and mouse buttons</span><span>Watch the mini, trade the micro</span></div>
 </div></div>
 <div class="band alt" id="huntcharts" style="scroll-margin-top:70px"><div class="wrap split flip">
-<div class="media"><video class="clip" data-clip="heatmap" muted autoplay loop playsinline preload="metadata" aria-label="HuntCharts heatmap on ES"></video></div>
+<div><div class="tabs" role="tablist"><button type="button" class="on" data-v="heatmap">Heatmap</button><button type="button" data-v="footprint">Footprint and DOM</button></div><div class="media"><video class="clip" id="hcv" data-clip="heatmap" muted autoplay loop playsinline preload="metadata" aria-label="HuntCharts on ES"></video></div></div>
 <div>
 <p class="eyebrow">HuntCharts</p>
 <h2>Heatmap, footprint and candles in one window</h2>
@@ -140,7 +147,7 @@
 </ul>
 </div>
 </div></div>
-<div class="band" id="huntboard" style="scroll-margin-top:70px"><div class="wrap split">
+<div class="band" id="huntboard" style="scroll-margin-top:70px"><div class="wrap split board">
 <div>
 <p class="eyebrow">HuntBoard</p>
 <h2>Every market you follow on one board</h2>
@@ -209,10 +216,11 @@
 const root=document.getElementById('h4t');
 const onHome=['/','/home','/home/'].includes(location.pathname);
 if(onHome){root.hidden=false;document.body.classList.add('h4t-home');document.body.appendChild(root)}else{root.remove()}
-const CLIPS={"dom-hero":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/full-layout.mp4","heatmap":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/heatmap-open.mp4","scan":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntboard.mp4"};
+const CLIPS={"dom-hero":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/full-layout.mp4","dom":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntdom-open.mp4","heatmap":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/heatmap-open.mp4","footprint":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/footprint-dom.mp4","scan":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releases@cf023b632fcf/site/huntboard.mp4"};
 document.querySelectorAll('#h4t video.clip').forEach(v=>{const s=CLIPS[v.dataset.clip];const box=v.closest('figure')||v;if(s){v.src=s}else{box.style.display='none'}});
 const openHash=()=>{const d=document.querySelector('details'+location.hash);if(d&&location.hash.length>1){d.open=true}};
 window.addEventListener('hashchange',openHash);openHash();
+document.querySelectorAll('#h4t .tabs button').forEach(b=>b.addEventListener('click',()=>{const v=document.getElementById('hcv');if(!v||!CLIPS[b.dataset.v])return;document.querySelectorAll('#h4t .tabs button').forEach(x=>x.classList.toggle('on',x===b));v.src=CLIPS[b.dataset.v];v.play&&v.play().catch(()=>{})}));
 }
 </script>
 </div>

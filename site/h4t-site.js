@@ -66,7 +66,9 @@ var CSS=`
 #h4t .btn:hover,.h4p .buy:hover,.h4p .cta:hover{transform:translateY(-2px)}
 #h4t .btn:active,.h4p .buy:active,.h4p .cta:active{transform:translateY(0) scale(.98)}
 #h4t .btn.blue:hover,.h4p .best .buy:hover,.h4p .cta:hover{box-shadow:0 10px 26px rgba(61,123,255,.38);filter:brightness(1.08)}
-#h4t .btn:not(.blue):hover,.h4p .plan:not(.best) .buy:hover,.h4p .mini .m:not(.best) .buy:hover{border-color:#3D7BFF;background:#1d2433;box-shadow:0 8px 22px rgba(61,123,255,.18)}
+#h4t .btn:not(.blue):hover,.h4p .plan:not(.best) .buy:hover,.h4p .mini .m:not(.best) .buy:hover,#h4tpage .top nav a:hover{border-color:#3D7BFF;background:#3D7BFF;color:#fff!important;box-shadow:0 10px 26px rgba(61,123,255,.32)}
+#h4tpage .top nav a{transition:background-color .15s ease,color .15s ease;padding:6px 10px;border-radius:8px}
+#h4t nav a:not(.btn):hover{color:#fff!important;background:#1d2433}
 .h4p .plan,.h4p .mini .m{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .h4p .plan:hover,.h4p .mini .m:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(0,0,0,.45)}
 .h4p .plan:not(.best):hover,.h4p .mini .m:not(.best):hover{border-color:#3a4a72}

@@ -35,7 +35,13 @@
 #h4t.nh .hsimg video{position:absolute;left:0;top:-88.89%;width:200%;max-width:none;max-height:none;height:auto;border-radius:0;margin:0}
 #h4t.nh .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(11,12,14,.75)}
 #h4t.nh .legend{list-style:none;margin:0;padding:0;counter-reset:l}
-#h4t.nh .legend li{position:relative;padding:0 0 22px 48px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+#h4t.nh .legend li{position:relative;padding:0 0 22px 48px;margin:0 0 22px;border-bottom:1px solid var(--line);cursor:default;outline:none}
+#h4t.nh .legend li.on b{color:#8fb0ff}
+#h4t.nh .legend li.on:before,#h4t.nh .legend li:focus-visible:before{box-shadow:0 0 0 4px rgba(61,123,255,.35)}
+#h4t.nh .hl{position:absolute;border:2px solid var(--blue);border-radius:6px;background:rgba(61,123,255,.10);box-shadow:0 0 0 9999px rgba(5,6,8,.55);opacity:0;transition:opacity .15s ease;pointer-events:none}
+#h4t.nh .hl.on{opacity:1}
+#h4t.nh .hl b{position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;display:grid;place-items:center}
+@media (hover:none){#h4t.nh .legend li{cursor:pointer}}
 #h4t.nh .legend li:last-child{border-bottom:0;margin-bottom:0}
 #h4t.nh .legend li:before{counter-increment:l;content:counter(l);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
 #h4t.nh .legend b{display:block;font-size:17px}
@@ -121,21 +127,21 @@
 <p class="lead">Every column, color, hotkey and button is yours to set. And the ladder shows far more than bids and offers.</p>
 <div class="hs">
 <div class="hsimg"><video class="clip" data-clip="dom" muted autoplay loop playsinline preload="metadata" aria-label="HuntDOM on ES with numbered callouts"></video>
-<span class="pin" style="left:17%;top:3.8%">1</span><span class="pin" style="left:10%;top:38%">2</span><span class="pin" style="left:38%;top:48%">3</span><span class="pin" style="left:57%;top:55%">4</span><span class="pin" style="left:91%;top:82%">5</span><span class="pin" style="left:30%;top:91%">6</span>
+<span class="hl" data-i="1" style="left:21.9%;top:0%;width:12.6%;height:85.4%"><b>1</b></span><span class="hl" data-i="2" style="left:1.5%;top:0%;width:20%;height:85.4%"><b>2</b></span><span class="hl" data-i="3" style="left:34.4%;top:0%;width:6.7%;height:85.4%"><b>3</b></span><span class="hl" data-i="4" style="left:48.9%;top:0%;width:16.3%;height:85.4%"><b>4</b></span><span class="hl" data-i="5" style="left:83.3%;top:77.8%;width:15.7%;height:8.1%"><b>5</b></span><span class="hl" data-i="6" style="left:1.5%;top:88.7%;width:97.6%;height:7.1%"><b>6</b></span>
 </div>
-<ol class="legend">
-<li><b>Levels on the ladder</b><span>The 30-second opening range and key levels print right at their price, so you know where you are without looking away.</span></li>
-<li><b>Volume profiles</b><span>Up to three profiles split by buyers and sellers (day, RTH, rolling or TPO), so you see where business was done next to every price.</span></li>
-<li><b>Pulls and stacks</b><span>Size added or pulled at each price, so you can tell a real wall from one that's about to leave.</span></li>
-<li><b>What traded at the bid and offer</b><span>Recent volume at every price, so you see who is actually hitting, not just who is showing.</span></li>
-<li><b>Tape speed dial</b><span>How fast the tape is moving compared with normal, so you know when the market is waking up.</span></li>
-<li><b>One-click orders</b><span>Brackets, quick stop, break-even, reverse and flatten, so you manage the trade without fumbling.</span></li>
+<ol class="legend" id="hslegend">
+<li tabindex="0" data-i="1"><b>Levels on the ladder</b><span>The 30-second opening range and key levels print right at their price, so you know where you are without looking away.</span></li>
+<li tabindex="0" data-i="2"><b>Volume profiles</b><span>Up to three profiles split by buyers and sellers (day, RTH, rolling or TPO), so you see where business was done next to every price.</span></li>
+<li tabindex="0" data-i="3"><b>Pulls and stacks</b><span>Size added or pulled at each price, so you can tell a real wall from one that's about to leave.</span></li>
+<li tabindex="0" data-i="4"><b>What traded at the bid and offer</b><span>Recent volume at every price, so you see who is actually hitting, not just who is showing.</span></li>
+<li tabindex="0" data-i="5"><b>Tape speed dial</b><span>How fast the tape is moving compared with normal, so you know when the market is waking up.</span></li>
+<li tabindex="0" data-i="6"><b>One-click orders</b><span>Brackets, quick stop, break-even, reverse and flatten, so you manage the trade without fumbling.</span></li>
 </ol>
 </div>
 <div class="chips"><span>Templates: colors, layout or everything</span><span>Color schemes you save and share</span><span>Simple DOM when you want it clean</span><span>Your own hotkeys and mouse buttons</span><span>Watch the mini, trade the micro</span></div>
 </div></div>
 <div class="band alt" id="huntcharts" style="scroll-margin-top:70px"><div class="wrap split flip">
-<div><div class="tabs" role="tablist"><button type="button" class="on" data-v="heatmap">Heatmap</button><button type="button" data-v="footprint">Footprint and DOM</button></div><div class="media"><video class="clip" id="hcv" data-clip="heatmap" muted autoplay loop playsinline preload="metadata" aria-label="HuntCharts on ES"></video></div></div>
+<div><div class="tabs" role="tablist"><button type="button" class="on" data-v="heatmap">Heatmap</button><button type="button" data-v="footprint">Footprint</button></div><div class="media"><video class="clip" id="hcv" data-clip="heatmap" muted autoplay loop playsinline preload="metadata" aria-label="HuntCharts on ES"></video></div></div>
 <div>
 <p class="eyebrow">HuntCharts</p>
 <h2>Heatmap, footprint and candles in one window</h2>
@@ -220,6 +226,7 @@ const CLIPS={"dom-hero":"https://cdn.jsdelivr.net/gh/Hunt4Trades/huntflow-releas
 document.querySelectorAll('#h4t video.clip').forEach(v=>{const s=CLIPS[v.dataset.clip];const box=v.closest('figure')||v;if(s){v.src=s}else{box.style.display='none'}});
 const openHash=()=>{const d=document.querySelector('details'+location.hash);if(d&&location.hash.length>1){d.open=true}};
 window.addEventListener('hashchange',openHash);openHash();
+{const lg=document.getElementById('hslegend');if(lg){const show=i=>{document.querySelectorAll('#h4t .hl').forEach(h=>h.classList.toggle('on',h.dataset.i===i));lg.querySelectorAll('li').forEach(l=>l.classList.toggle('on',l.dataset.i===i))};lg.querySelectorAll('li').forEach(l=>{l.addEventListener('mouseenter',()=>show(l.dataset.i));l.addEventListener('focus',()=>show(l.dataset.i));l.addEventListener('click',()=>show(l.classList.contains('on')?'':l.dataset.i))});lg.addEventListener('mouseleave',()=>show(''))}}
 document.querySelectorAll('#h4t .tabs button').forEach(b=>b.addEventListener('click',()=>{const v=document.getElementById('hcv');if(!v||!CLIPS[b.dataset.v])return;document.querySelectorAll('#h4t .tabs button').forEach(x=>x.classList.toggle('on',x===b));v.src=CLIPS[b.dataset.v];v.play&&v.play().catch(()=>{})}));
 }
 </script>

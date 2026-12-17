@@ -133,7 +133,8 @@ function homeBuild(root,sp){
     else if(/Request HuntFlow access/i.test(t))a.textContent='Get HuntFlow';
   });
   root.querySelectorAll('a[href="#terms"]').forEach(function(a){a.setAttribute('href','/terms');a.textContent='Terms, billing and refunds';});
-  var help=[].slice.call(root.querySelectorAll('a[href="/help"]'));
+  // (12/16) not in the top menu (it pushed the menu onto two lines); footer and pricing still have Manage billing
+  var help=[].slice.call(root.querySelectorAll('a[href="/help"]')).filter(function(a){return !a.closest('nav')&&!a.closest('.bar')});
   help.forEach(function(a){var b=a.cloneNode(false);b.setAttribute('href',L.PORTAL);b.textContent='Manage billing';a.parentNode.insertBefore(b,a.nextSibling);if(a.nextSibling!==b){}});
 }
 

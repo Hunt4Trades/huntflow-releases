@@ -60,6 +60,11 @@ var CSS=`
 .h4p .mini .price{font-size:34px;font-weight:700}
 .h4p .mini p{margin:4px 0 14px;color:var(--mute);font-size:14px}
 .h4p .mini .buy{margin-top:auto;padding:11px;min-height:0}
+.h4p .mini .all{color:#cfdcff}
+.h4p .incl{border-top:1px solid var(--line);padding-top:14px;margin:0 0 22px}
+.h4p .incl>span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.h4p .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.h4p .chips i{font-style:normal;font-size:12.5px;padding:4px 10px;border-radius:999px;background:#18203a;border:1px solid #2c3a62;color:#cfdcff}
 @media(max-width:700px){.h4p .mini{grid-template-columns:minmax(0,1fr)}}
 /* (Hunter 12/16) hover life: buttons lift and glow, cards rise */
 #h4t .btn,.h4p .buy,.h4p .cta{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,filter .16s ease}
@@ -109,10 +114,12 @@ function plansHtml(P){
   return P.map(function(p){return '<div class="plan'+(p.best?' best':'')+'">'+(p.best?'<span class="flag">Most popular</span>':'')+
   '<h3>'+p.t+'</h3><p class="sub">'+p.s+'</p><div>'+(p.was?'<span class="was">$'+p.was+'</span>':'')+'<span class="price">$'+p.now+'</span><span class="per">'+p.per+'</span></div>'+
   (p.save?'<span class="save">'+p.save+'</span>':'')+'<ul>'+p.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+  '<div class="incl"><span>Every tool included</span><div class="chips">'+TOOLS.map(function(t){return '<i>'+t+'</i>'}).join('')+'</div></div>'+
   '<a class="buy" href="'+p.url+'">'+p.cta+'</a>'+(p.note?'<div class="note">'+p.note+'</div>':'')+'</div>'}).join('');
 }
 // (Hunter 12/16) list what's included instead of 'Everything in HuntFlow'
 var INC=['HuntDOM: the ladder with bids and offers, recent volume, pulls and stacks','Heatmap: resting liquidity with trade bubbles','Footprint and candles: with volume profiles and VWAP','HuntBoard: every market on one quote board','Click-to-trade: brackets, hotkeys and risk guard on the DOM and charts','Opening range levels: the 30-second opening range on every window'];
+var TOOLS=['HuntDOM','Heatmap','Footprint','Candles','HuntBoard','Click-to-trade','Risk guard','OR levels','All updates'];
 var INCL='<section class="inc"><h2>Every plan includes every tool</h2><div class="grid">'+INC.map(function(x){var k=x.indexOf(': ');return '<div><p>'+(k>0?'<b>'+x.slice(0,k)+'</b><br>'+x.slice(k+2):x)+'</p></div>'}).join('')+'<div><p><b>Updates and support</b><br>One-click updates, the Help Center and support from inside the app</p></div></div></section>';
 function faq(price){return '<section class="faq"><h2>Before you buy</h2>'+
  '<details><summary>What do I need?</summary><p>NinjaTrader 8 desktop on Windows (a Mac works through Parallels) and a data connection with market depth. HuntFlow uses your NinjaTrader data; there\u2019s no extra data subscription.</p></details>'+
@@ -153,7 +160,7 @@ function stripHtml(sp){
   var C=full?[['Monthly','$55','/month','7-day free trial',L.RM,'Start free trial'],['Yearly','$555','/year','About two months free',L.RY,'Start yearly',1],['Lifetime','$999',' once','Pay once, keep it',L.RL,'Get lifetime']]
             :[['Monthly','$44','/month','7-day free trial',L.FM,'Start free trial'],['Yearly','$444','/year','Save $111 \u00b7 most popular',L.FY,'Start yearly',1],['Lifetime','$777',' once','Save $222 \u00b7 pay once',L.FL,'Get lifetime']];
   return '<div class="striphead"><span class="tag"><b></b>'+tag+'</span><a class="cmp" href="/pricing">Compare plans and what\u2019s included \u2192</a></div>'+
-   '<div class="mini">'+C.map(function(c){return '<div class="m'+(c[6]?' best':'')+'"><h3>'+c[0]+'</h3><div><span class="price">'+c[1]+'</span><span class="per">'+c[2]+'</span></div><p>'+c[3]+'</p><a class="buy" href="'+c[4]+'">'+c[5]+'</a></div>'}).join('')+'</div>';
+   '<div class="mini">'+C.map(function(c){return '<div class="m'+(c[6]?' best':'')+'"><h3>'+c[0]+'</h3><div><span class="price">'+c[1]+'</span><span class="per">'+c[2]+'</span></div><p>'+c[3]+'<br><span class="all">All tools included</span></p><a class="buy" href="'+c[4]+'">'+c[5]+'</a></div>'}).join('')+'</div>';
 }
 function homeBuild(root,sp){
   if(document.getElementById('h4pstrip'))return;

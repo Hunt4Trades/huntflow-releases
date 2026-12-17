@@ -1,8 +1,8 @@
 /* Hunt4Trades site add-ons: pricing on the home page, /terms and /paxgroup pages.
    Loaded site-wide from Squarespace footer code injection. Built from h4t-site.src.js by build.py. */
 (function(){
-var L={"FM": "https://buy.stripe.com/fZu6oH51c4oyeAv6Kn3Ru00", "FY": "https://buy.stripe.com/8x23cvctEcV40JF6Kn3Ru01", "FL": "https://buy.stripe.com/cNibJ1gJUaMW63Zd8L3Ru02", "PM": "https://buy.stripe.com/cNi9AT0KWf3c63ZecP3Ru06", "PY": "https://buy.stripe.com/5kQeVdalw5sCcsn1q33Ru07", "PL": "https://buy.stripe.com/3cIaEXfFQ3kudwr0lZ3Ru08", "PORTAL": "https://billing.stripe.com/p/login/fZu6oH51c4oyeAv6Kn3Ru00", "API": "https://huntflow-members.hunter-1f0.workers.dev", "EL": "https://buy.stripe.com/eVq5kD1P06wG63Z8Sv3Ru09", "XM": "https://buy.stripe.com/4gMaEX9hs4oy4ZV9Wz3Ru0a", "XY": "https://buy.stripe.com/aFa8wP0KW08i2RN3yb3Ru0b", "XL": "https://buy.stripe.com/eVq14n2T4cV49gb3yb3Ru0c", "XE": "https://buy.stripe.com/bJe8wPctE3kucsn3yb3Ru0d"};
-var HOME_PRICING=false;
+var L={"FM": "https://buy.stripe.com/fZu6oH51c4oyeAv6Kn3Ru00", "FY": "https://buy.stripe.com/8x23cvctEcV40JF6Kn3Ru01", "FL": "https://buy.stripe.com/cNibJ1gJUaMW63Zd8L3Ru02", "PM": "https://buy.stripe.com/cNi9AT0KWf3c63ZecP3Ru06", "PY": "https://buy.stripe.com/5kQeVdalw5sCcsn1q33Ru07", "PL": "https://buy.stripe.com/3cIaEXfFQ3kudwr0lZ3Ru08", "PORTAL": "https://billing.stripe.com/p/login/fZu6oH51c4oyeAv6Kn3Ru00", "API": "https://huntflow-members.hunter-1f0.workers.dev", "EL": "https://buy.stripe.com/eVq5kD1P06wG63Z8Sv3Ru09", "XM": "https://buy.stripe.com/4gMaEX9hs4oy4ZV9Wz3Ru0a", "XY": "https://buy.stripe.com/aFa8wP0KW08i2RN3yb3Ru0b", "XL": "https://buy.stripe.com/eVq14n2T4cV49gb3yb3Ru0c", "XE": "https://buy.stripe.com/bJe8wPctE3kucsn3yb3Ru0d", "RM": "https://buy.stripe.com/6oUeVdeBM1cm0JFc4H3Ru03", "RY": "https://buy.stripe.com/9B6fZh9hsg7g0JFgkX3Ru04", "RL": "https://buy.stripe.com/00w8wPfFQ1cmgID5Gj3Ru05"};
+var HOME_PRICING=true;
 // (12/16) contributors (already paid) never see prices: set when one logs in to the member area, on this browser
 function noPay(){try{return localStorage.getItem('h4t_nopay')==='1'}catch(e){return false}}   // turn on to show pricing on the home page (launch)
 var FONT='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">';
@@ -81,8 +81,8 @@ function addStyle(){
 }
 function plansHtml(P){
   return P.map(function(p){return '<div class="plan'+(p.best?' best':'')+'">'+(p.best?'<span class="flag">Most popular</span>':'')+
-  '<h3>'+p.t+'</h3><p class="sub">'+p.s+'</p><div><span class="was">$'+p.was+'</span><span class="price">$'+p.now+'</span><span class="per">'+p.per+'</span></div>'+
-  '<span class="save">'+p.save+'</span><ul>'+p.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+  '<h3>'+p.t+'</h3><p class="sub">'+p.s+'</p><div>'+(p.was?'<span class="was">$'+p.was+'</span>':'')+'<span class="price">$'+p.now+'</span><span class="per">'+p.per+'</span></div>'+
+  (p.save?'<span class="save">'+p.save+'</span>':'')+'<ul>'+p.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
   '<a class="buy" href="'+p.url+'">'+p.cta+'</a>'+(p.note?'<div class="note">'+p.note+'</div>':'')+'</div>'}).join('');
 }
 var INCL='<section class="inc"><h2>Every plan includes everything</h2><div class="grid">'+
@@ -100,36 +100,41 @@ function faq(price){return '<section class="faq"><h2>Before you buy</h2>'+
 
 /* ---------- home: pricing replaces Request access ---------- */
 function home(){
-  var root=document.getElementById('h4t');if(!root||document.getElementById('pricing'))return;
+  var root=document.getElementById('h4t');if(!root||document.getElementById('pricing')||root.getAttribute('data-h4p'))return;
+  root.setAttribute('data-h4p','1');
+  // (12/16) founders' prices last until the 33 founders' spots are taken (yearly + lifetime from every link, see the member service /spots)
+  var go=function(sp){root.removeAttribute('data-h4p');homeBuild(root,sp||{taken:0,left:33,show:false,full:false})};
+  fetch(L.API+'/spots').then(function(r){return r.json()}).then(go,function(){go(null)});
+}
+function homeBuild(root,sp){
+  if(document.getElementById('pricing'))return;
   addStyle();
-  var P=[
+  var full=!!sp.full;
+  var P=full?[
+   {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',now:55,per:'/month',f:['Everything in HuntFlow','7-day free trial','All updates while subscribed','Cancel any time'],cta:'Start 7-day free trial',url:L.RM,note:'Free for 7 days, then $55/month. Cancel before day 7 and you won\u2019t be charged.'},
+   {t:'Yearly',s:'About two months free compared with monthly.',now:555,per:'/year',f:['Everything in HuntFlow','14-day money-back guarantee','All updates while subscribed','Best price per month (about $46)'],cta:'Start yearly',url:L.RY,best:true},
+   {t:'Lifetime',s:'Pay once, keep it.',now:999,per:' once',f:['Everything in HuntFlow','14-day money-back guarantee','Every future update','No renewals'],cta:'Get lifetime',url:L.RL}]:[
    {t:'Monthly',s:'Free for 7 days. Card required, cancel anytime.',was:55,now:44,per:'/month',save:'Founders\u2019 price: $44/month for as long as you stay',f:['Everything in HuntFlow','7-day free trial','All updates while subscribed','Cancel any time'],cta:'Start 7-day free trial',url:L.FM,note:'Free for 7 days, then $44/month. Cancel before day 7 and you won\u2019t be charged.'},
    {t:'Yearly',s:'About two months free compared with monthly.',was:555,now:444,per:'/year',save:'Save $111 \u00b7 founders\u2019 price kept on renewal',f:['Everything in HuntFlow','14-day money-back guarantee','All updates while subscribed','Best price per month (about $37)'],cta:'Start yearly',url:L.FY,best:true},
-   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222 \u00b7 limited to 33 founders',f:['Everything in HuntFlow','14-day money-back guarantee','Every future update','No renewals'],cta:'Get lifetime',url:L.FL,note:'Limited to 33 founders\u2019 lifetime licenses'}];
+   {t:'Lifetime',s:'Pay once, keep it.',was:999,now:777,per:' once',save:'Save $222 \u00b7 founders\u2019 price',f:['Everything in HuntFlow','14-day money-back guarantee','Every future update','No renewals'],cta:'Get lifetime',url:L.FL}];
+  var spotsTxt=full?'Regular pricing':sp.show?(sp.left+' of 33 founders\u2019 spots left'):'Limited to 33 founders\u2019 spots';
   var sec=document.createElement('section');sec.id='pricing';sec.className='h4p';
-  sec.innerHTML='<div class="sale"><span class="tag"><b></b>Early access \u00b7 Founders\u2019 prices end December 26</span>'+
-   '<h2>Trade the open with <span>HuntFlow</span></h2><p>The DOM, heatmap, footprint and quote board, all inside the NinjaTrader 8 you already use. Join early, lock in the founders\u2019 price.</p>'+
-   '<div class="clock" id="h4pclock" aria-label="Time left in the founders\u2019 sale"></div></div>'+
+  sec.innerHTML='<div class="sale"><span class="tag"><b></b>'+(full?'HuntFlow':'Early access')+' \u00b7 '+spotsTxt+'</span>'+
+   '<h2>Trade the open with <span>HuntFlow</span></h2><p>The DOM, heatmap, footprint and quote board, all inside the NinjaTrader 8 you already use.'+(full?'':' Join early, lock in the founders\u2019 price.')+'</p></div>'+
    '<section class="plans">'+plansHtml(P)+'</section>'+INCL+
-   faq('<details><summary>What\u2019s the founders\u2019 price?</summary><p>Join during early access and you pay $44 a month, $444 a year or $777 lifetime instead of the regular $55, $555 or $999. Monthly and yearly founders keep that price for as long as they stay subscribed. Founders\u2019 lifetime is limited to 33 licenses.</p></details>');
+   faq(full?'':'<details><summary>What\u2019s the founders\u2019 price?</summary><p>Join during early access and you pay $44 a month, $444 a year or $777 lifetime instead of the regular $55, $555 or $999. Founders\u2019 prices last until 33 founders\u2019 spots are taken (yearly and lifetime plans take a spot). Monthly and yearly founders keep their price for as long as they stay subscribed.</p></details>');
   var trial=document.getElementById('trial');
   if(trial){trial.parentNode.replaceChild(sec,trial);}else{root.appendChild(sec);}
   // links: Request access -> Pricing; Terms -> /terms; add Manage billing
   root.querySelectorAll('a[href="#trial"]').forEach(function(a){
     var t=a.textContent.trim();
     a.setAttribute('href','#pricing');
-    if(/^Request access$/i.test(t))a.textContent='Pricing';
-    else if(/Request HuntFlow access/i.test(t))a.textContent='See pricing';
+    if(/^Request access$/i.test(t))a.textContent='Get HuntFlow';
+    else if(/Request HuntFlow access/i.test(t))a.textContent='Get HuntFlow';
   });
   root.querySelectorAll('a[href="#terms"]').forEach(function(a){a.setAttribute('href','/terms');a.textContent='Terms, billing and refunds';});
   var help=[].slice.call(root.querySelectorAll('a[href="/help"]'));
   help.forEach(function(a){var b=a.cloneNode(false);b.setAttribute('href',L.PORTAL);b.textContent='Manage billing';a.parentNode.insertBefore(b,a.nextSibling);if(a.nextSibling!==b){}});
-  // countdown
-  var end=new Date('2026-12-27T05:59:59Z'),el=document.getElementById('h4pclock');
-  function tick(){var s=Math.max(0,Math.floor((end-new Date())/1000));if(!s){el.parentNode.querySelector('.tag').innerHTML='<b></b>Founders\u2019 sale has ended';el.style.display='none';return}
-   var d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);
-   el.innerHTML=[[d,'days'],[h,'hours'],[m,'minutes']].map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join('')}
-  tick();setInterval(tick,30000);
 }
 
 /* ---------- full pages ---------- */

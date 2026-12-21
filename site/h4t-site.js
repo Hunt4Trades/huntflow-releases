@@ -442,6 +442,7 @@ function pricingPage(){
 }
 function start(){
   var p=location.pathname.replace(/\/+$/,'')||'/';
+  if(p.toLowerCase()==='/home'){location.replace('/'+location.search+location.hash);return;}   // (12/21) one homepage address
   if(p==='/')homeAlways();
   if(p==='/'&&HOME_PRICING&&!noPay())home();
   else if(p==='/terms')terms();
